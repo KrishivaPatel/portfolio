@@ -19,312 +19,293 @@
 <meta name="twitter:title" content="Krishiv Patel | Aerospace Engineering Portfolio">
 <meta name="twitter:description" content="Rutgers aerospace engineering senior (May 2027). Propulsion, fluid systems, and active flow control: a 750 lbf IPA/N2O engine, a $45K active flow control program, and published wind tunnel research.">
 <meta name="twitter:image" content="https://krishivapatel.github.io/portfolio/images/preview_card.png">
-<link rel="preload" href="fonts/texgyreheros-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/texgyreheros-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* TeX Gyre Heros: a free Helvetica clone (GUST Font License) */
-  @font-face{font-family:"TeX Gyre Heros";src:url("fonts/texgyreheros-regular.woff2") format("woff2");font-weight:100 500;font-style:normal;font-display:swap}
-  @font-face{font-family:"TeX Gyre Heros";src:url("fonts/texgyreheros-bold.woff2") format("woff2");font-weight:600 900;font-style:normal;font-display:swap}
-  :root{
-    --paper:#F6F7F9;
-    --ink:#14181D;
-    --graphite:#5A6470;
-    --hair:#D2D8DF;
-    --signal:#1B4DB1;
-    --well:#ECEFF3;
-    --max:820px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font-family:"TeX Gyre Heros","Helvetica Neue",Helvetica,Arial,sans-serif;
-    font-size:16px;line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--signal);text-decoration:none;border-bottom:1px solid rgba(27,77,177,.3)}
-  a:hover{border-bottom-color:var(--signal)}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
-
-  .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:44px;
-        max-width:1120px;margin:0 auto;padding:56px 32px 96px}
-
-  /* ---------- side index ---------- */
-  nav{position:sticky;top:56px;align-self:start;font-size:13.5px;max-height:calc(100vh - 112px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
-  nav::-webkit-scrollbar{width:6px}
-  nav::-webkit-scrollbar-track{background:transparent}
-  nav::-webkit-scrollbar-thumb{background:var(--hair);border-radius:999px}
-  nav .navtitle{font-weight:700;letter-spacing:.01em;margin-bottom:10px}
-  nav .navmeta{margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--hair);color:var(--graphite);line-height:1.7}
-  nav .navmeta a{color:var(--graphite);border-bottom:1px solid var(--hair);display:block;line-height:1.5}
-  nav .navmeta a:hover{color:var(--signal)}
-  nav ol{list-style:none;margin:0;padding:0;counter-reset:n}
-  nav > ol{display:block}
-  nav .navgroup{margin:22px 0 0}
-  nav .navgroup:first-child{margin-top:0}
-  nav .navgroup-title{margin:0 0 6px;padding-top:0;color:var(--graphite);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;display:block}
-  nav .navgroup-title::after{content:"";display:block;height:1px;background:var(--hair);margin-top:6px;width:100%}
-  nav .navgroup-list{list-style:none;margin:0;padding:0}
-  nav .navgroup-list > li{margin:0 0 10px}
-  nav .navgroup-list > li:last-child{margin-bottom:0}
-  nav a{display:block;padding:3px 0 2px 12px;color:var(--graphite);border:0;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
-  nav a:hover{color:var(--ink)}
-  nav a.on{color:var(--ink);font-weight:500;box-shadow:inset 2px 0 0 var(--signal);padding-left:12px}
-  nav .navtools{display:block;width:100%;margin:1px 0 0 24px;padding:0;color:var(--graphite);font-size:10.5px;line-height:1.3;white-space:normal;overflow-wrap:anywhere;opacity:.75}
-  nav .navmeta a{color:var(--graphite);border-bottom:1px solid var(--hair);display:block}
-  nav .navmeta a:hover{color:var(--signal)}
-
-  main{max-width:var(--max)}
-
-  /* ---------- hero ---------- */
-  h1{font-size:clamp(30px,4.4vw,42px);line-height:1.12;font-weight:700;
-     letter-spacing:-.02em;margin:0 0 8px}
-  .profile-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 22px;font-size:14px;line-height:1.7;color:var(--graphite)}
-  .profile-links a{color:var(--graphite);border-bottom-color:rgba(27,77,177,.25)}
-  .profile-links a:hover{color:var(--signal)}
-  .tagline{font-size:19px;color:var(--graphite);margin:0 0 30px;max-width:56ch}
-  .hero-top{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:36px;align-items:start}
-  .hero-top .tagline{margin-bottom:22px}
-  .hero-portrait{margin:4px 0 0}
-  .hero-portrait img{width:100%;height:auto;display:block;background:var(--well);border:1px solid var(--hair)}
-  .hero-portrait figcaption{font-size:12.5px;color:var(--graphite);margin-top:6px}
-  .intro p{max-width:66ch;margin:0 0 14px}
-
-  /* ---------- spec table: the core device ---------- */
-  .spec{width:100%;border-collapse:collapse;margin:24px 0 0;font-size:14.5px}
-  .spec tr{border-top:1px solid var(--hair)}
-  .spec tr:last-child{border-bottom:1px solid var(--hair)}
-  .spec th{text-align:left;font-weight:500;color:var(--graphite);
-           padding:7px 20px 7px 0;width:36%;vertical-align:top}
-  .spec td{padding:7px 0;
-           font-size:14.5px;font-variant-numeric:tabular-nums;vertical-align:top}
-
-  /* ---------- sections ---------- */
-  section{padding-top:60px;scroll-margin-top:40px}
-  section > h2{font-size:24px;font-weight:700;letter-spacing:-.01em;margin:0 0 4px;line-height:1.25}
-  .org{color:var(--graphite);font-size:15px;margin:0 0 2px}
-  .rolerow{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--graphite);margin:0 0 18px}
-  .rolerow .role{color:var(--ink);font-weight:500}
-  .section-tools{margin:-8px 0 0;color:var(--graphite);font-size:11.5px;line-height:1.5;letter-spacing:.01em}
-  .summary{max-width:66ch;margin:18px 0 0}
-  ul.b{margin:16px 0 0;padding:0 0 0 18px;max-width:70ch}
-  ul.b li{margin:0 0 8px}
-
-  .divider{height:1px;background:var(--hair);margin-top:60px}
-
-  /* ---------- media ---------- */
-  .media{margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-  .media figure{margin:0;grid-column:1 / -1}
-  .media figure.half{grid-column:auto}
-  .media figure.narrow video,.media figure.narrow img{max-width:420px;margin-left:auto;margin-right:auto}
-  .media figure.narrow figcaption{max-width:420px;margin-left:auto;margin-right:auto}
-  .media img,.media video{width:100%;height:auto;display:block;background:var(--well);border:1px solid var(--hair)}
-  .media embed,.media iframe{width:100%;height:640px;border:1px solid var(--hair);background:var(--well)}
-  .media figcaption{font-size:13.5px;color:var(--graphite);margin-top:7px}
-  .placeholder{border:1px dashed var(--hair);background:var(--well);
-               padding:22px;font-size:13.5px;color:var(--graphite);line-height:1.65}
-  .placeholder code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;
-                    background:#fff;border:1px solid var(--hair);padding:1px 5px}
-
-  /* ---------- publications / education / skills ---------- */
-  .pub{padding:18px 0;border-top:1px solid var(--hair)}
-  .pub:last-of-type{border-bottom:1px solid var(--hair)}
-  .pub .t{font-weight:500;max-width:64ch}
-  .pub .v{color:var(--graphite);font-size:14.5px;margin-top:3px}
-  .eduhead{font-weight:500}
-  .footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--hair);
-          font-size:14px;color:var(--graphite)}
-
-  @media (max-width:860px){
-    .wrap{grid-template-columns:1fr;gap:0;padding:36px 22px 72px}
-    nav{position:static;max-height:none;overflow:visible;overscroll-behavior:auto;padding-right:0;margin-bottom:34px;padding-bottom:22px;border-bottom:1px solid var(--hair)}
-    nav > ol{display:flex;flex-wrap:wrap;gap:4px 16px}
-    nav .navgroup{flex:0 0 100%;margin-top:12px}
-    nav .navgroup-list{display:flex;flex-wrap:wrap;gap:4px 16px}
-    nav .navgroup-title{margin:0 0 4px}
-    nav .navgroup-title::after{margin-top:4px}
-    nav a{padding-left:0}
-    nav a.on{box-shadow:none;padding-left:0;border-bottom:2px solid var(--signal)}
-    nav .navtools{display:none}
-    .hero-top{grid-template-columns:1fr;gap:18px}
-    .hero-portrait{order:-1;margin:0}
-    .hero-portrait img{aspect-ratio:5/4;object-fit:cover;object-position:50% 64%}
-    .spec th{width:44%}
-    .media{grid-template-columns:1fr}
-    .media figure.half{grid-column:1 / -1}
-    .media embed,.media iframe{height:440px}
-  }
+@font-face{font-family:"Manrope";src:url("fonts/manrope-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope";src:url("fonts/manrope-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Manrope";src:url("fonts/manrope-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Manrope";src:url("fonts/manrope-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Manrope";src:url("fonts/manrope-latin-800-normal.woff2") format("woff2");font-weight:800;font-display:swap}
+:root{--ground:#F1F3F5;--card:#FFFFFF;--ink:#101418;--muted:#56616C;--line:#E1E5EA;--acc:#0B6B63;--acc-d:#084F49;--tint:#E0F0EE;--tagtx:#0A5A53;
+  --sh:0 1px 2px rgba(16,20,24,.06),0 10px 28px rgba(16,20,24,.05)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"Manrope","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}a:hover{color:var(--acc-d)}
+img,video{display:block;max-width:100%}
+h1,h2,h3,p,figure,ul{margin:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.page{max-width:1200px;margin:0 auto;padding:20px 32px 0}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh)}
+.top{position:sticky;top:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:8px 8px 8px 26px;background:var(--card);border-radius:999px;box-shadow:var(--sh)}
+.brand{color:var(--ink);font-weight:800;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;min-height:44px}
+.top nav{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap}
+.top nav a.l{color:var(--muted);font-size:14.5px;font-weight:600}.top nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-size:14.5px;font-weight:700;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn.acc{background:var(--acc);color:#fff}.btn.acc:hover{background:var(--acc-d);color:#fff}
+.btn.ink{background:var(--ink);color:#fff}.btn.ink:hover{background:#000;color:#fff}
+.btn.line{border-color:var(--line);color:var(--ink);background:var(--card)}.btn.line:hover{border-color:var(--ink)}
+.tag{display:inline-block;align-self:flex-start;padding:4px 11px;border-radius:10px;background:var(--tint);color:var(--tagtx);font-size:12.5px;font-weight:700}
+.hero{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:center;padding:40px 44px;border-radius:28px;margin-top:24px}
+.hero .txt{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1;font-weight:800;letter-spacing:-.04em}
+.hero .tagline{font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.35;max-width:32ch}
+.hero .intro{font-size:15.5px;color:var(--muted);max-width:62ch;display:flex;flex-direction:column;gap:8px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;padding-top:6px}
+.hero figure{flex:1 1 220px;max-width:272px;min-width:0}
+.hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;padding-top:14px}
+.hl div{display:flex;flex-direction:column;gap:3px;padding:18px 22px;border-radius:16px}
+.k{font-size:12.5px;font-weight:700;color:var(--muted)}
+.hl .v{font-size:16px;font-weight:800;line-height:1.3}
+.shead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding-top:56px}
+[id]{scroll-margin-top:96px}
+.shead h2{font-size:34px;font-weight:800;letter-spacing:-.025em}
+.shead .n{font-size:15px;font-weight:600;color:var(--muted);margin-left:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:var(--sh);cursor:pointer}
+.pill span{font-weight:500;opacity:.75;margin-left:4px}
+.pill[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px;padding-top:22px}
+.tile{display:flex;flex-direction:column;color:var(--ink);overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
+.tile:hover{color:var(--ink);transform:translateY(-3px);box-shadow:0 2px 4px rgba(16,20,24,.08),0 18px 40px rgba(16,20,24,.10)}
+.tile .pic{aspect-ratio:4/3;background:var(--ground);overflow:hidden}
+.tile .pic img{width:100%;height:100%;object-fit:cover}
+.tile .pic.txt{background:var(--tint);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:var(--tagtx)}
+.tile .cap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px 20px;flex-grow:1}
+.tile h3{font-size:18px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.go{flex:none;width:34px;height:34px;border-radius:999px;background:var(--ground);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.tile[hidden]{display:none}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch;padding-top:64px;scroll-margin-top:90px}
+.row>.card{padding:32px;min-width:0;display:flex;flex-direction:column}
+.row .w2{flex:2 1 460px}.row .w1{flex:1 1 300px}
+.row h2{font-size:22px;font-weight:800;padding-bottom:12px}
+.li{padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
+.li .k{display:block;padding-bottom:3px}
+.sub{font-size:14.5px;color:var(--muted)}
+.pub{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
+.pub .t{font-size:15px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--ground);color:var(--ink);font-size:13px;font-weight:700}
+.chip:hover{background:var(--tint);color:var(--tagtx)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;padding-top:10px}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.contact{background:var(--acc)!important;color:#fff;gap:14px}
+.contact a.mail{font-size:19px;font-weight:700;color:#fff;overflow-wrap:anywhere}
+.contact .btn.w{background:#fff;color:var(--tagtx)}.contact .btn.o{border-color:rgba(255,255,255,.7);color:#fff}
+.foot{padding:28px 4px 40px;font-size:13.5px;color:var(--muted)}
+/* project page */
+.pcol{max-width:860px;margin:0 auto;padding:40px 0 0;display:flex;flex-direction:column;gap:44px}
+.phead{display:flex;flex-direction:column;gap:14px}
+.phead h1{font-size:clamp(32px,5vw,52px);line-height:1.04;font-weight:800;letter-spacing:-.035em}
+.phead h1:focus{outline:none}
+.phead .meta{font-size:16px}.phead .meta span{color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{padding:5px 12px;border-radius:999px;background:var(--card);font-size:13px;font-weight:600;color:var(--muted)}
+.lead{font-size:clamp(17px,2vw,20px);font-weight:600;line-height:1.5}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec h2{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.sec p{font-size:16.5px}
+ul.b{list-style:none;padding:0;display:flex;flex-direction:column;gap:14px}
+ul.b li{position:relative;padding-left:22px;font-size:16.5px}
+ul.b li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.speccard{padding:28px 32px}
+.speccard h2{font-size:22px;font-weight:800;padding-bottom:8px}
+table.spec{width:100%;border-collapse:collapse;font-size:14.5px}
+table.spec th,table.spec td{border-top:1px solid var(--line);padding:10px 0;text-align:left;vertical-align:top;font-weight:600}
+table.spec tr:first-child th,table.spec tr:first-child td{border-top:0}
+table.spec th{width:36%;color:var(--muted);padding-right:14px}
+figure.m{display:flex;flex-direction:column;gap:10px}
+figure.m .fr{border-radius:18px;overflow:hidden;box-shadow:var(--sh);background:#0f1215}
+figure.m img,figure.m video{width:100%;height:auto}
+figure.m.narrow{max-width:340px}
+figcaption{font-size:13.5px;color:var(--muted)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:18px}
+.media{display:flex;flex-direction:column;gap:24px}
+.sim{overflow:hidden;display:flex;flex-direction:column}
+.sim a.im{display:block;aspect-ratio:16/9;background:#2b2b2b}
+.sim a.im img{width:100%;height:100%;object-fit:cover}
+.sim figcaption{display:flex;flex-direction:column;gap:6px;padding:14px 18px 18px}
+.sim .t{font-size:15.5px;font-weight:800;line-height:1.3;color:var(--ink)}
+.doc{display:flex;flex-direction:column;gap:14px;padding:20px 22px}
+.doc .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.doc .ti{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 280px}
+.doc .ic{flex:none;width:44px;height:52px;border-radius:8px;background:var(--tint);color:var(--tagtx);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:.04em}
+.doc .nm{font-size:15px;font-weight:700;line-height:1.35}
+.doc .act{display:flex;flex-wrap:wrap;gap:8px}
+.doc iframe{width:100%;height:min(80vh,900px);border:0;border-radius:12px;background:var(--ground)}
+.navcards{display:flex;flex-wrap:wrap;gap:20px}
+.navcard{flex:1 1 320px;min-width:0;display:flex;align-items:center;gap:18px;padding:20px;color:var(--ink)}
+.navcard:hover{color:var(--ink)}
+.navcard img{width:96px;height:96px;object-fit:cover;border-radius:14px;flex:none}
+.navcard .t{display:block;font-size:19px;font-weight:800;line-height:1.2}
+@media (max-width:720px){
+  .page{padding:12px 14px 0}
+  .top{padding:6px 6px 6px 18px;top:8px}.top nav a.l{display:none}
+  .hero{padding:22px;border-radius:22px;margin-top:14px;gap:18px}
+  .hero figure{order:-1;flex:none;width:96px}.hero figure img{aspect-ratio:1/1;border-radius:16px;object-position:50% 62%}
+  .hero .cta .btn{flex:1 1 100%}
+  .shead{padding-top:36px}.shead h2{font-size:24px}
+  .pills{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px 6px;width:calc(100% + 28px)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:12px}
+  .tile .cap{padding:12px 14px 14px}.tile h3{font-size:14px}.go{display:none}
+  .tile .pic.txt{font-size:17px;padding:12px}
+  .row{padding-top:40px}.row>.card{padding:22px}
+  .pcol{padding-top:24px;gap:36px}.speccard{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}.tile:hover{transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav aria-label="Contents">
-    <div class="navtitle">Contents</div>
-    <ol id="nav"></ol>
-  </nav>
-
-  <main id="main"></main>
-</div>
-
+<div id="app"></div>
+<noscript><p style="padding:24px">This portfolio needs JavaScript to display. Contact: krishivp23@gmail.com</p></noscript>
 <script src="content.js"></script>
 <script>
 (function(){
-  const P = PORTFOLIO, esc = s => String(s==null?"":s)
-    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const P = PORTFOLIO, app = document.getElementById("app");
+  const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const byId = Object.fromEntries((P.projects||[]).map(p => [p.id, p]));
+  const order = (P.order||[]).filter(id => byId[id]).concat((P.projects||[]).map(p => p.id).filter(id => !(P.order||[]).includes(id)));
+  const isPdf = s => /\.pdf(\?|$)/i.test(s), isVideo = s => /\.(mp4|webm|ogg|mov|m4v)(\?|$)/i.test(s);
+  const url = s => encodeURI(s);
+  const ARROW = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>';
+  const BACK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>';
+  const spec = k => ((P.profile.specs||[]).find(r => r.k === k)||{}).v || "";
+  const specTable = rows => `<table class="spec"><tbody>${rows.map(r => `<tr><th scope="row">${esc(r.k)}</th><td>${esc(r.v)}</td></tr>`).join("")}</tbody></table>`;
 
-  const specTable = rows => !rows || !rows.length ? "" :
-    `<table class="spec"><tbody>${rows.map(r =>
-      `<tr><th scope="row">${esc(r.k)}</th><td>${esc(r.v)}</td></tr>`).join("")}</tbody></table>`;
+  function top(project){
+    const left = project
+      ? `<a class="brand" href="#/">${BACK}<span>All projects</span></a>`
+      : `<a class="brand" href="#/">${esc(P.profile.name)}</a>`;
+    return `<header class="top">${left}<nav aria-label="Sections">
+      <a class="l" href="#projects">Projects</a><a class="l" href="#publications">Publications</a>
+      <a class="l" href="#education">Education</a><a class="l" href="#skills">Skills</a>
+      ${P.profile.resume ? `<a class="btn acc" href="${url(P.profile.resume)}">Resume (PDF)</a>` : ""}</nav></header>`;
+  }
+  const foot = () => `<div class="foot">${esc(P.profile.name)} &middot; ${esc(P.profile.location)}</div>`;
 
-  // Falls back to the original images/ file if the optimized copy is missing/renamed —
-  // makes the images_optimized/ swap in content.js reversible without editing content.js.
-  const imgTag = (src, caption) => {
-    const s = esc(src);
-    const fb = esc(String(src).replace(/^images_optimized\//i, "images/"));
-    return `<img src="${s}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${fb}';}" alt="${esc(caption||"")}" loading="lazy">`;
-  };
+  /* ---------- home ---------- */
+  function tile(id){
+    const p = byId[id];
+    const pic = p.cover
+      ? `<div class="pic"><img src="${url(p.cover)}" alt="" loading="lazy"></div>`
+      : `<div class="pic txt">${esc(p.coverText || p.title)}</div>`;
+    return `<a class="tile card" href="#/project/${esc(id)}" data-group="${esc(p.group||"")}">${pic}
+      <div class="cap"><h3>${esc(p.title)}</h3><span class="go">${ARROW}</span></div></a>`;
+  }
+  function home(){
+    const c = P.profile, pt = c.portrait;
+    const groups = [];
+    order.forEach(id => { const g = byId[id].group; if (g && !groups.includes(g)) groups.push(g); });
+    const count = g => order.filter(id => byId[id].group === g).length;
+    const pubs = (P.publications||[]).map(p => {
+      const docs = (p.media||[]).filter(m => isPdf(m.src)), pics = (p.media||[]).filter(m => !isPdf(m.src) && !isVideo(m.src));
+      return `<div class="pub"><div class="t">${p.link ? `<a href="${esc(p.link)}">${esc(p.title)}</a>` : esc(p.title)}</div>
+        <div class="sub">${esc(p.venue)}. ${esc(p.note)}</div>
+        ${docs.length ? `<div class="chips">${docs.map(m => `<a class="chip" href="${url(m.src)}" target="_blank" rel="noopener">${esc(m.caption||"PDF")}</a>`).join("")}</div>` : ""}
+        ${pics.length ? `<div class="thumbs">${pics.map(m => `<a href="${url(m.src)}" target="_blank" rel="noopener" title="${esc(m.caption||"")}"><img src="${url(m.src)}" alt="${esc(m.caption||"")}" loading="lazy"></a>`).join("")}</div>` : ""}
+      </div>`; }).join("");
+    const edu = P.education;
+    const eduPics = edu && (edu.media||[]).filter(m => !isPdf(m.src) && !isVideo(m.src));
+    return `<div class="page">${top(false)}
+      <section class="hero card"><div class="txt">
+          ${spec("Graduating") ? `<span class="tag">Graduating ${esc(spec("Graduating"))}</span>` : ""}
+          <h1>${esc(c.name)}</h1><p class="tagline">${esc(c.tagline)}</p>
+          <div class="intro">${(c.intro||[]).map(t => `<p>${esc(t)}</p>`).join("")}</div>
+          <div class="cta"><a class="btn ink" href="#projects">View projects ${ARROW}</a><a class="btn line" href="mailto:${esc(c.email)}">${esc(c.email)}</a></div></div>
+        ${pt && pt.src ? `<figure><img src="${url(pt.src)}" alt="${esc(c.name)}${pt.caption ? ", " + esc(pt.caption) : ""}"></figure>` : ""}
+      </section>
+      ${(c.highlights||[]).length ? `<div class="hl">${c.highlights.map(h => `<div class="card"><span class="k">${esc(h.k)}</span><span class="v">${esc(h.v)}</span></div>`).join("")}</div>` : ""}
+      <div class="shead" id="projects"><h2>Projects<span class="n">${order.length}</span></h2>
+        <div class="pills" role="group" aria-label="Filter projects">
+          <button class="pill" aria-pressed="true" data-g="">All<span>${order.length}</span></button>
+          ${groups.map(g => `<button class="pill" aria-pressed="false" data-g="${esc(g)}">${esc(g)}<span>${count(g)}</span></button>`).join("")}</div></div>
+      <div class="grid">${order.map(tile).join("")}</div>
+      <div class="row">
+        ${edu ? `<section class="card w2" id="education"><h2>Education</h2><p style="font-weight:700">${esc(edu.school)}</p>
+          <p class="sub" style="padding-bottom:14px">${esc(edu.degree)} &middot; ${esc(edu.dates)}</p>
+          ${(edu.items||[]).map(i => `<div class="li">${esc(i)}</div>`).join("")}
+          ${eduPics && eduPics.length ? `<div class="thumbs">${eduPics.map(m => `<img src="${url(m.src)}" alt="${esc(m.caption||"")}" loading="lazy">`).join("")}</div>` : ""}</section>` : ""}
+        ${(P.skills||[]).length ? `<section class="card w1" id="skills"><h2>Skills</h2>${P.skills.map(s => `<div class="li"><span class="k">${esc(s.group)}</span>${esc(s.items)}</div>`).join("")}</section>` : ""}
+      </div>
+      <div class="row">
+        ${pubs ? `<section class="card w2" id="publications"><h2>Publications</h2>${pubs}</section>` : ""}
+        <section class="card w1 contact" id="contact"><h2 style="padding-bottom:0">Contact</h2>
+          <a class="mail" href="mailto:${esc(c.email)}">${esc(c.email)}</a>
+          <p style="font-size:14.5px">${[spec("Degree"), spec("Graduating") && "Graduating " + spec("Graduating"), spec("Citizenship")].filter(Boolean).map(esc).join(". ")}.</p>
+          <div class="chips">${c.resume ? `<a class="btn w" href="${url(c.resume)}">Resume (PDF)</a>` : ""}
+            ${c.linkedin ? `<a class="btn o" href="${esc(c.linkedin)}">LinkedIn</a>` : ""}${c.github ? `<a class="btn o" href="${esc(c.github)}">GitHub</a>` : ""}</div></section>
+      </div>${foot()}</div>`;
+  }
 
-  const mediaBlock = (m, id) => {
-    if (!m || !m.length) return "";
-    return `<div class="media">${m.map(x => {
-      const pdf = /\.pdf(\?|$)/i.test(x.src);
-      const video = /\.(mp4|webm|ogg|mov|m4v)(\?|$)/i.test(x.src);
-      const body = pdf
-        ? `<embed src="${esc(x.src)}" type="application/pdf">`
-        : video
-          ? `<video controls preload="metadata" playsinline${x.poster?` poster="${esc(x.poster)}"`:""} src="${esc(x.src)}"></video>`
-          : imgTag(x.src, x.caption);
-      const cls = [x.half ? "half" : "", x.narrow ? "narrow" : ""].filter(Boolean).join(" ");
-      return `<figure${cls?` class="${esc(cls)}"`:""}>${body}${x.caption?`<figcaption>${esc(x.caption)}</figcaption>`:""}</figure>`;
-    }).join("")}</div>`;
-  };
+  /* ---------- project page ---------- */
+  function mediaItem(m){
+    const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : "";
+    if (isPdf(m.src)) return `<div class="doc card"><div class="hd"><div class="ti"><span class="ic" aria-hidden="true">PDF</span><span class="nm">${esc(m.caption || m.src.split("/").pop())}</span></div>
+      <div class="act"><a class="btn acc" href="${url(m.src)}" target="_blank" rel="noopener">Open PDF</a><button class="btn line" data-pdf="${esc(url(m.src))}">Preview here</button></div></div></div>`;
+    if (isVideo(m.src)) return `<figure class="m${m.narrow ? " narrow" : ""}"><div class="fr"><video controls playsinline preload="${m.poster ? "none" : "metadata"}"${m.poster ? ` poster="${url(m.poster)}"` : ""} src="${url(m.src)}"></video></div>${cap}</figure>`;
+    return `<figure class="m${m.narrow ? " narrow" : ""}"><a class="fr" href="${url(m.src)}" target="_blank" rel="noopener"><img src="${url(m.src)}" alt="${esc(m.caption||"")}" loading="lazy"></a>${cap}</figure>`;
+  }
+  function project(id){
+    const p = byId[id], media = (p.media||[]).slice();
+    const tools = Array.isArray(p.tools) ? p.tools.filter(Boolean) : [];
+    const lead = media.length && !isPdf(media[0].src) ? media.shift() : null;
+    const pics = media.filter(m => !isPdf(m.src) && !isVideo(m.src)), vids = media.filter(m => isVideo(m.src)), docs = media.filter(m => isPdf(m.src));
+    const gal = (p.galleries||[]).map(g => `<section class="sec"><h2>${esc(g.title)}</h2>${g.intro ? `<p>${esc(g.intro)}</p>` : ""}
+      <div class="mgrid">${g.items.map(i => `<figure class="sim card"><a class="im" href="${url(i.src)}" target="_blank" rel="noopener" aria-label="Open full size: ${esc(i.title)}"><img src="${url(i.src)}" alt="${esc(i.title)}" loading="lazy"></a>
+        <figcaption>${i.tag ? `<span class="tag">${esc(i.tag)}</span>` : ""}<span class="t">${esc(i.title)}</span><span>${esc(i.caption||"")}</span></figcaption></figure>`).join("")}</div></section>`).join("");
+    const n = order[(order.indexOf(id) + 1) % order.length], np = byId[n];
+    return `<div class="page">${top(true)}<article class="pcol">
+      <div class="phead">${p.group ? `<span class="tag">${esc(p.group)}</span>` : ""}<h1 tabindex="-1">${esc(p.title)}</h1>
+        <p class="meta"><strong>${esc(p.role)}</strong> <span>&middot; ${esc(p.dates)} &middot; ${esc(p.org)}</span></p>
+        ${tools.length ? `<div class="tools">${tools.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}</div>
+      ${lead ? mediaItem(lead) : ""}
+      ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ""}
+      ${(p.specs||[]).length ? `<section class="speccard card"><h2>Specifications</h2>${specTable(p.specs)}</section>` : ""}
+      ${(p.bullets||[]).length ? `<section class="sec"><h2>Work</h2><ul class="b">${p.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul></section>` : ""}
+      ${gal}
+      ${vids.length || pics.length ? `<section class="sec"><h2>Media</h2><div class="media">${vids.map(mediaItem).join("")}${pics.length ? `<div class="${pics.length > 1 ? "mgrid" : "media"}">${pics.map(mediaItem).join("")}</div>` : ""}</div></section>` : ""}
+      ${docs.length ? `<section class="sec"><h2>Documents</h2><div class="media">${docs.map(mediaItem).join("")}</div></section>` : ""}
+      <div class="navcards"><a class="navcard card" href="#/"><span><span class="k">Back to</span><span class="t">All projects</span></span></a>
+        <a class="navcard card" href="#/project/${esc(n)}">${np.cover ? `<img src="${url(np.cover)}" alt="" loading="lazy">` : ""}<span><span class="k">Next project</span><span class="t">${esc(np.title)}</span></span></a></div>
+      ${foot()}</article></div>`;
+  }
 
-  const profileLinks = [];
-  if (P.profile.linkedin) profileLinks.push(`<a href="${esc(P.profile.linkedin)}">linkedin.com/in/krishivapatel</a>`);
-  if (P.profile.github)   profileLinks.push(`<a href="${esc(P.profile.github)}">GitHub</a>`);
-  if (P.profile.resume)   profileLinks.push(`<a href="${esc(P.profile.resume)}">Resume</a>`);
-  profileLinks.push(`<a href="mailto:${esc(P.profile.email)}">${esc(P.profile.email)}</a>`);
-
-  /* ---- hero ---- */
-  const heroText = `<p class="tagline">${esc(P.profile.tagline)}</p>
-    <div class="intro">${(P.profile.intro||[]).map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
-  const pt = P.profile.portrait;
-  let html = `<header id="top" style="scroll-margin-top:40px;">
-    <h1>${esc(P.profile.name)}</h1>
-    <div class="profile-links">${profileLinks.join("")}</div>
-    ${pt && pt.src
-      ? `<div class="hero-top"><div>${heroText}</div>
-         <figure class="hero-portrait">${imgTag(pt.src, pt.caption || P.profile.name)}${pt.caption?`<figcaption>${esc(pt.caption)}</figcaption>`:""}</figure></div>`
-      : heroText}
-    ${P.profile.media && P.profile.media.length ? mediaBlock(P.profile.media, "profile") : ""}
-    ${specTable(P.profile.specs)}
-  </header>`;
-
-  /* ---- projects ---- */
-  (P.projects||[]).forEach(pr => {
-    const tools = Array.isArray(pr.tools) ? pr.tools.filter(Boolean) : [];
-    html += `<div class="divider"></div>
-    <section id="${esc(pr.id)}">
-      <h2>${esc(pr.title)}</h2>
-      <p class="org">${esc(pr.org)}</p>
-      <div class="rolerow"><span class="role">${esc(pr.role)}</span><span>${esc(pr.dates)}</span></div>
-      ${tools.length ? `<div class="section-tools">${tools.map(t => esc(t)).join(", ")}</div>` : ""}
-      ${specTable(pr.specs)}
-      ${pr.summary?`<p class="summary">${esc(pr.summary)}</p>`:""}
-      ${pr.bullets&&pr.bullets.length?`<ul class="b">${pr.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}
-      ${mediaBlock(pr.media, pr.id)}
-    </section>`;
+  /* ---------- routing ---------- */
+  const baseTitle = document.title;
+  let view = null;
+  function route(){
+    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+    const m = h.match(/^project\/(.+)$/);
+    const id = m ? m[1] : (byId[h] ? h : null);      // old links such as #engine still open that project
+    if (id && byId[id]) {
+      app.innerHTML = project(id); view = "p:" + id;
+      document.title = byId[id].title + " | " + P.profile.name;
+      window.scrollTo(0, 0);
+      const h1 = app.querySelector("h1"); if (h1) h1.focus({preventScroll: true});
+      return;
+    }
+    if (view !== "home") { app.innerHTML = home(); view = "home"; document.title = baseTitle; if (!h) window.scrollTo(0, 0); }
+    if (h) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
+  }
+  app.addEventListener("click", e => {
+    const pill = e.target.closest(".pill");
+    if (pill) {
+      const g = pill.dataset.g;
+      app.querySelectorAll(".pill").forEach(b => b.setAttribute("aria-pressed", b === pill ? "true" : "false"));
+      app.querySelectorAll(".tile").forEach(t => { t.hidden = !!g && t.dataset.group !== g; });
+      return;
+    }
+    const pv = e.target.closest("button[data-pdf]");
+    if (pv) {
+      const card = pv.closest(".doc"), open = card.querySelector("iframe");
+      if (open) { open.remove(); pv.textContent = "Preview here"; }
+      else { const f = document.createElement("iframe"); f.src = pv.dataset.pdf; f.title = "PDF preview"; f.loading = "lazy"; card.appendChild(f); pv.textContent = "Hide preview"; }
+    }
   });
-
-  /* ---- publications ---- */
-  if ((P.publications||[]).length){
-    html += `<div class="divider"></div><section id="publications"><h2>Publications</h2>
-      ${P.publications.map(p=>`<div class="pub">
-        <div class="t">${p.link?`<a href="${esc(p.link)}">${esc(p.title)}</a>`:esc(p.title)}</div>
-        <div class="v">${esc(p.venue)}. ${esc(p.note)}</div>
-        ${mediaBlock(p.media || [], p.title)}
-      </div>`).join("")}
-    </section>`;
-  }
-
-  /* ---- education ---- */
-  if (P.education){
-    html += `<div class="divider"></div><section id="education"><h2>Education</h2>
-      <p class="org"><span class="eduhead">${esc(P.education.school)}</span><br>
-      ${esc(P.education.degree)} &middot; ${esc(P.education.dates)}</p>
-      <ul class="b">${(P.education.items||[]).map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
-      ${P.education.media && P.education.media.length ? mediaBlock(P.education.media, "education") : ""}
-    </section>`;
-  }
-
-  /* ---- skills ---- */
-  if ((P.skills||[]).length){
-    html += `<div class="divider"></div><section id="skills"><h2>Skills</h2>
-      ${specTable(P.skills.map(s=>({k:s.group,v:s.items})))}
-    </section>`;
-  }
-
-  const c = P.profile;
-  html += `<div class="footer">
-    ${esc(c.location)} &middot; <a href="mailto:${esc(c.email)}">${esc(c.email)}</a> &middot; ${esc(c.phone)}
-  </div>`;
-
-  document.getElementById("main").innerHTML = html;
-
-  /* ---- side index ---- */
-  const projectGroups = (P.projects||[]).reduce((acc, p) => {
-    const group = p.group || "Other";
-    if (!acc[group]) acc[group] = [];
-    acc[group].push({id:p.id,label:p.title,tools:Array.isArray(p.tools)?p.tools.filter(Boolean):[]});
-    return acc;
-  }, {});
-
-  const navGroups = Object.entries(projectGroups);
-  const navIndex = [
-    {id:"top", label:"Profile", tools:[]},
-    ...navGroups.flatMap(([group, items]) => items.map(i => ({...i, group})))
-  ];
-  // Non-project sections get their own group so they are one click away too.
-  const recordItems = [
-    (P.publications||[]).length ? {id:"publications", label:"Publications", tools:[]} : null,
-    P.education ? {id:"education", label:"Education", tools:[]} : null,
-    (P.skills||[]).length ? {id:"skills", label:"Skills", tools:[]} : null
-  ].filter(Boolean);
-  if (recordItems.length) navGroups.push(["Publications & Education", recordItems]);
-
-  const navHtml = `
-    <li><a href="#top">Profile</a></li>
-    ${navGroups.map(([group, items]) => `
-      <li class="navgroup">
-        <div class="navgroup-title">${esc(group)}</div>
-        <ol class="navgroup-list">
-          ${items.map(i => `
-            <li>
-              <a href="#${esc(i.id)}">${esc(i.label)}</a>
-              ${i.tools.length ? `<span class="navtools">${esc(i.tools.join(", "))}</span>` : ""}
-            </li>
-          `).join("")}
-        </ol>
-      </li>
-    `).join("")}
-  `;
-
-  document.getElementById("nav").innerHTML = navHtml;
-
-  const navLinks = [...document.querySelectorAll("#nav a")];
-  const map = new Map(navLinks.map(a=>[a.getAttribute("href").slice(1),a]));
-
-  /* ---- the one piece of motion: mark the section you're reading ---- */
-  const obs = new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      if(e.isIntersecting){
-        navLinks.forEach(a=>a.classList.remove("on"));
-        const a = map.get(e.target.id); if(a) a.classList.add("on");
-      }
-    });
-  },{rootMargin:"-15% 0px -70% 0px"});
-  document.querySelectorAll("main header, main section").forEach(s=>obs.observe(s));
+  window.addEventListener("hashchange", route);
+  route();
 })();
 </script>
 </body>
