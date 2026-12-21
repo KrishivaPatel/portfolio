@@ -112,6 +112,9 @@ a.card:hover{border-color:var(--line2);background:var(--panel2)}
 .info p{font-size:13.5px;line-height:1.5;color:var(--sub)}
 .info p.first{color:var(--text)}
 .info .go{margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:500}
+.mini dt{font-size:12.5px;color:var(--sub);margin-top:6px}
+.mini dt:first-child{margin-top:0}
+.mini dd{font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim);padding:40px 0;margin-top:64px;border-top:1px solid var(--line)}
 
 /* inner pages */
@@ -203,6 +206,7 @@ figcaption{font-size:13.5px;line-height:1.5;color:var(--sub)}
   .tile .ln{display:none}
   .meta span:first-child{display:none}
   .info p:not(.first){display:none}
+  .mini dd{-webkit-line-clamp:1}
   .page{padding:24px 16px 0;gap:32px}
   .mgrid,.next{grid-template-columns:1fr}
   .doc{grid-template-columns:96px minmax(0,1fr)}
@@ -267,8 +271,8 @@ figcaption{font-size:13.5px;line-height:1.5;color:var(--sub)}
     const info = [
       edu && `<a class="card" href="#/education"><h3>Education</h3><p class="first">${esc(edu.school)}</p><p>${esc(edu.degree)}</p><p>${esc((edu.items||[])[0]||"")}</p><span class="go">Open education</span></a>`,
       pub && `<a class="card" href="#/publications"><h3>Publications</h3><p class="first">${esc(pub.title)}</p><p>${esc(pub.venue)}</p><span class="go">Open publications</span></a>`,
-      sk.length && `<a class="card" href="#/skills"><h3>Skills</h3>${sk.slice(0,3).map((s,i) => `<p class="${i?"":"first"}">${esc(s.items)}</p>`).join("")}<span class="go">Open skills</span></a>`,
-      `<div class="card" id="contact"><h3>Contact</h3><p class="first"><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>${c.phone ? `<p><a href="${tel(c.phone)}">${esc(c.phone)}</a></p>` : ""}${c.linkedin ? `<a class="go" href="${esc(c.linkedin)}">LinkedIn</a>` : ""}</div>`
+      sk.length && `<a class="card" href="#/skills"><h3>Skills</h3><dl class="mini">${sk.map(s => `<dt>${esc(s.group)}</dt><dd>${esc(s.items)}</dd>`).join("")}</dl><span class="go">Open skills</span></a>`,
+      `<div class="card" id="contact"><h3>Contact</h3><p class="first"><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>${c.phone ? `<p class="first"><a href="${tel(c.phone)}">${esc(c.phone)}</a></p>` : ""}${c.linkedin ? `<a class="go" href="${esc(c.linkedin)}">LinkedIn</a>` : ""}</div>`
     ].filter(Boolean).join("");
     return `${nav()}<main class="wrap">
       <section class="hero"><div class="intro"><div>
