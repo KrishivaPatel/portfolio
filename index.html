@@ -153,12 +153,16 @@ figcaption{font-size:13.5px;line-height:1.5;color:var(--sub)}
 .sim figcaption{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px}
 .sim .tg{font-size:12.5px;color:var(--dim)}
 .sim .t{font-size:14.5px;font-weight:600;color:var(--text);line-height:1.35}
-.doc{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
-.doc .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
-.doc .nm{font-size:14.5px;font-weight:500;flex:1 1 260px;min-width:0}
+.doc{padding:14px;display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px 18px;align-items:center}
+.doc .th{display:block;padding:0;border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:#fff;cursor:pointer}
+.doc .th img{width:100%;height:auto}
+.doc .th:hover{border-color:#5B626A}
+.doc .hd{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.doc .kind{font-size:12.5px;color:var(--dim)}
+.doc .nm{font-size:15px;font-weight:500;line-height:1.4}
 .doc .act{display:flex;gap:8px;flex-wrap:wrap}
 .doc .act .btn{height:34px;font-size:13.5px}
-.doc iframe{width:100%;height:min(80vh,900px);border:0;border-radius:8px;background:#fff}
+.doc iframe{grid-column:1 / -1;width:100%;height:min(80vh,900px);border:0;border-radius:8px;background:#fff}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .next a{padding:16px;display:flex;align-items:center;gap:14px}
 .next img{width:72px;height:54px;object-fit:cover;border-radius:6px;flex:none;background:var(--well)}
@@ -201,6 +205,7 @@ figcaption{font-size:13.5px;line-height:1.5;color:var(--sub)}
   .info p:not(.first){display:none}
   .page{padding:24px 16px 0;gap:32px}
   .mgrid,.next{grid-template-columns:1fr}
+  .doc{grid-template-columns:96px minmax(0,1fr)}
   .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
@@ -220,6 +225,7 @@ figcaption{font-size:13.5px;line-height:1.5;color:var(--sub)}
   const tel = s => "tel:" + String(s).replace(/[^0-9+]/g, "");
   const BACK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>';
   const short = g => String(g).split(/\s+&\s+|\s+/)[0];
+  const thumbOf = src => "images_optimized/docs/" + src.split("/").pop().replace(/\.pdf$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".jpg";
   const lineOf = p => p.tileLine || (p.specs||[]).slice(0,2).map(r => r.k + " " + r.v).join("; ");
 
   function nav(){
@@ -282,8 +288,9 @@ figcaption{font-size:13.5px;line-height:1.5;color:var(--sub)}
   /* ---------- project page ---------- */
   function mediaItem(m){
     const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : "";
-    if (isPdf(m.src)) return `<div class="doc card"><div class="hd"><span class="nm">${esc(m.caption || m.src.split("/").pop())}</span>
-      <div class="act"><a class="btn" href="${url(m.src)}" target="_blank" rel="noopener">Open PDF</a><button type="button" class="btn" data-pdf="${esc(url(m.src))}">Preview here</button></div></div></div>`;
+    if (isPdf(m.src)) return `<div class="doc card"><button type="button" class="th" data-pdf="${esc(url(m.src))}" aria-label="Preview ${esc(m.caption || "PDF")}"><img src="${url(thumbOf(m.src))}" alt="" loading="lazy"></button>
+      <div class="hd"><span class="kind">PDF</span><span class="nm">${esc(m.caption || m.src.split("/").pop())}</span>
+      <div class="act"><button type="button" class="btn light" data-pdf="${esc(url(m.src))}">Preview here</button><a class="btn" href="${url(m.src)}" target="_blank" rel="noopener">Open in new tab</a></div></div></div>`;
     if (isVideo(m.src)) return `<figure class="m${m.narrow ? " narrow" : ""}"><div class="fr"><video controls playsinline preload="${m.poster ? "none" : "metadata"}"${m.poster ? ` poster="${url(m.poster)}"` : ""} src="${url(m.src)}"></video></div>${cap}</figure>`;
     const svg = /\.svg$/i.test(m.src);
     return `<figure class="m${m.narrow ? " narrow" : ""}"><a class="fr${svg ? " svg" : ""}" href="${url(m.src)}" target="_blank" rel="noopener"><img src="${url(m.src)}" alt="${esc(m.caption||"")}" loading="lazy"></a>${cap}</figure>`;
@@ -330,7 +337,7 @@ figcaption{font-size:13.5px;line-height:1.5;color:var(--sub)}
         const docs = (p.media||[]).filter(m => isPdf(m.src)), pics = (p.media||[]).filter(m => !isPdf(m.src) && !isVideo(m.src));
         return `<article class="card pub"><h2 class="t">${p.link ? `<a href="${esc(p.link)}">${esc(p.title)}</a>` : esc(p.title)}</h2>
           <p class="v">${esc(p.venue)}. ${esc(p.note)}</p>
-          ${docs.length ? `<div class="chips">${docs.map(m => `<a href="${url(m.src)}" target="_blank" rel="noopener">${esc(m.caption||"PDF")}</a>`).join("")}</div>` : ""}
+          ${docs.length ? `<div class="stack">${docs.map(mediaItem).join("")}</div>` : ""}
           ${pics.length ? `<div class="thumbs">${pics.map(m => `<a href="${url(m.src)}" target="_blank" rel="noopener" title="${esc(m.caption||"")}"><img src="${url(m.src)}" alt="${esc(m.caption||"")}" loading="lazy"></a>`).join("")}</div>` : ""}
         </article>`; }).join("");
     } else if (name === "skills" && sk.length) {
@@ -382,9 +389,9 @@ figcaption{font-size:13.5px;line-height:1.5;color:var(--sub)}
     }
     const pv = e.target.closest("button[data-pdf]");
     if (pv) {
-      const card = pv.closest(".doc"), open = card.querySelector("iframe");
-      if (open) { open.remove(); pv.textContent = "Preview here"; }
-      else { const f = document.createElement("iframe"); f.src = pv.dataset.pdf; f.title = "PDF preview"; f.loading = "lazy"; card.appendChild(f); pv.textContent = "Hide preview"; }
+      const card = pv.closest(".doc"), open = card.querySelector("iframe"), lab = card.querySelector(".act button");
+      if (open) { open.remove(); if (lab) lab.textContent = "Preview here"; }
+      else { const f = document.createElement("iframe"); f.src = pv.dataset.pdf; f.title = "PDF preview"; card.appendChild(f); if (lab) lab.textContent = "Hide preview"; }
     }
   });
   window.addEventListener("hashchange", route);
