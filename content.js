@@ -1,6 +1,5 @@
 const PORTFOLIO = {
 
-  // Order of the project tiles on the home page, most important first.
   order: ["actuator", "engine", "biplane", "regen", "windtunnel", "dbf", "phoneholder", "hypersonics", "composites", "cfd-airfoil", "bfs", "cantilever"],
 
   profile: {
@@ -10,9 +9,8 @@ const PORTFOLIO = {
     email: "krishivp23@gmail.com",
     phone: "973-255-6475",
     linkedin: "https://linkedin.com/in/krishivapatel",
-    portrait: { src: "images_optimized/URTC2026_MIT_Portrait.jpg", caption: "MIT, October 2026" },
+    portrait: { src: "images_optimized/URTC2026_MIT_Portrait.jpg", caption: "At MIT for IEEE URTC, October 2026" },
     media: [],
-    github: "https://github.com/krishivapatel",
     resume: "Krishiv_Patel_Resume.pdf",
 
     specs: [
@@ -26,10 +24,10 @@ const PORTFOLIO = {
     ],
 
     highlights: [
-      { k: "Fellowship",    v: "NASA Space Grant Fellow, 2026–27" },
-      { k: "Publication",   v: "First author, IEEE MIT URTC 2026" },
-      { k: "Senior design", v: "Head of Design, 750 lbf rocket engine" },
-      { k: "Honors",        v: "James J. Slade Scholar, Dean's List" }
+      { k: "Education",     v: "B.S. Aerospace Engineering, Rutgers, May 2027" },
+      { k: "Senior design", v: "Head of Design, 750 lbf IPA/N2O engine" },
+      { k: "Research",      v: "NASA Space Grant Fellow, active flow control" },
+      { k: "Published",     v: "First author, IEEE MIT URTC 2026" }
     ],
 
     intro: [
@@ -38,11 +36,34 @@ const PORTFOLIO = {
     ]
   },
 
+  featured: {
+    project: "engine",
+    title: "Ghost: 750 lbf bipropellant engine",
+    subtitle: "Senior design, Head of Design",
+    rows: [
+      { k: "Thrust",        v: "750 lbf" },
+      { k: "Propellants",   v: "IPA / N2O" },
+      { k: "Chamber",       v: "300 psig" },
+      { k: "Design O/F",    v: "3.2" },
+      { k: "Throat / exit", v: "38.7 / 73.9 mm" },
+      { k: "Injector",      v: "Pintle, printed AlSi10Mg" },
+      { k: "Cooling",       v: "IPA regen, 54 channels" },
+      { k: "Team",          v: "8 engineers" }
+    ],
+    views: [
+      { label: "CAD", src: "images_optimized/LRE_Showcase_poster.jpg", alt: "CAD render of the Ghost redesign", cutout: true },
+      { label: "Hot fire", video: "images/ghost_hotfire.mp4", src: "images_optimized/ghost_hotfire_poster.jpg", alt: "Ghost hot fire, May 2026" },
+      { label: "Simulation", src: "images_optimized/sims/ghost-mach-1364.jpg", alt: "Mach number through the igniter flame passage, ANSYS Fluent" }
+    ]
+  },
+
   projects: [
 
     {
       id: "engine",
-      cover: "images_optimized/covers/engine.jpg",
+      tileTitle: "Ghost: 750 lbf engine",
+      tileLine: "750 lbf, IPA/N2O, 300 psig chamber, pintle injector",
+      cover: "images_optimized/covers/engine-hotfire.jpg",
       title: "Ghost: 750 lbf Bipropellant Rocket Engine",
       org: "Rutgers Senior Design, RRPL-affiliated",
       role: "Head of Design",
@@ -60,12 +81,12 @@ const PORTFOLIO = {
         { k: "Igniter",       v: "Estes F15-4 solid motor at the injector head" },
         { k: "Status",        v: "Redesign in progress. Head print planned for spring 2027, then cold flow and hot fire" },
         { k: "Team",          v: "8 engineers" },
-        { k: "My scope",      v: "Injector, igniter, test stand" }
+        { k: "My scope",      v: "Igniter integration in the injector head, test stand" }
       ],
-      summary: "Senior design project: Ghost, RRPL's 750 lbf pressure-fed IPA/N2O engine, which an 8-person team is redesigning this year after its May 2026 hot fire. I led the injector design, am responsible for the igniter, and am designing the static test stand for cold flow and hot fire.",
+      summary: "Senior design project: Ghost, RRPL's 750 lbf pressure-fed IPA/N2O engine, which an 8-person team is redesigning this year after its May 2026 hot fire. I am responsible for the igniter: I designed its integration into the new injector head (the solid motor boss, flame passage, and removable sleeve) and ran the thermal and structural analysis behind it. I am also designing the static test stand for cold flow and hot fire.",
       bullets: [
         "Ghost hot fired in May 2026 and produced 50 lbf against a 750 lbf target. This semester I led the team that diagnosed the cause: ignition did not sustain in the chamber, combustion moved downstream of the throat, and the flow did not choke.",
-        "Last year's senior design team changed Ghost's injector from coax to pintle; as a junior on that project I was one of the students who proposed the change. This year I led the team design of the new pintle head. IPA cools the chamber through 54 regenerative channels, then passes through the head manifold and 6 radial slots and flows down the outside of the post as a sheet. N2O flows down the pintle bore and exits radially through 36 orifices into that sheet at 90 degrees.",
+        "Last year's senior design team changed Ghost's injector from coax to pintle; as a junior on that project I was one of the students who proposed the change. The new head keeps last year's pintle passages, N2O orifices and film cooling holes; my work on it is the igniter integration and the thermal and structural analysis behind it. IPA cools the chamber through 54 regenerative channels, then passes through the head manifold and 6 radial slots and flows down the outside of the post as a sheet. N2O flows down the pintle bore and exits radially through 36 orifices into that sheet at 90 degrees.",
         "For the May 2026 hot fire, Ghost was lit by a solid rocket motor at the nozzle end, as in previous years. The redesign moves the igniter, an Estes F15-4, to the injector head in a replaceable canister, so it fires down into the propellant spray and can be changed between hot fires without rebuilding the head. I am responsible for the igniter: sizing the flame hole into the chamber (set to 13/64 in. from an ANSYS Fluent sweep of hole diameter and motor throat diameter), a Fluent model of the exhaust path, and limiting heat transfer from the igniter into the IPA manifold.",
         "Static test stand design, including the feed system and high-pressure operating procedures."
       ],
@@ -93,6 +114,8 @@ const PORTFOLIO = {
 
     {
       id: "regen",
+      tileTitle: "Regenerative cooling, lab engine",
+      tileLine: "Chamber wall temperature 3% lower; hot fire May 2026",
       cover: "images_optimized/covers/regen.jpg",
       title: "Regenerative Cooling, 750 lbf Lab Engine",
       org: "Rutgers Rocket Propulsion Lab",
@@ -117,6 +140,8 @@ const PORTFOLIO = {
 
     {
       id: "bfs",
+      tileTitle: "Backward-facing step, planar vs axisymmetric",
+      tileLine: "Planar and axisymmetric solutions of the same step in ANSYS Fluent",
       cover: "images_optimized/covers/bfs.jpg",
       title: "Backward-Facing Step: Planar vs Axisymmetric",
       org: "Rutgers, computational study",
@@ -174,6 +199,8 @@ const PORTFOLIO = {
 
     {
       id: "biplane",
+      tileTitle: "Biplane aerodynamics",
+      tileLine: "Peak L/D 9.12 vs 4.21 monoplane across 51 configurations",
       cover: "images_optimized/covers/biplane.jpg",
       title: "Biplane Aerodynamics and Flow Control",
       org: "NASA New Jersey Space Grant Consortium, Rutgers",
@@ -206,6 +233,8 @@ const PORTFOLIO = {
 
     {
       id: "windtunnel",
+      tileTitle: "Wind tunnel airfoil lab",
+      tileLine: "Being adopted as a module in the required MAE senior lab",
       cover: "images_optimized/covers/windtunnel.jpg",
       title: "Wind Tunnel Airfoil Lab",
       org: "Rutgers Dept. of Mechanical & Aerospace Engineering",
@@ -232,7 +261,9 @@ const PORTFOLIO = {
 
     {
       id: "hypersonics",
-      coverText: "Aerothermal analysis",
+      tileTitle: "Nose cone aerothermal analysis",
+      tileLine: "Blunt vs sharp nose cones; Fluent and transient thermal",
+      cover: "images_optimized/covers/hypersonics.svg",
       title: "Nose Cone Aerothermal Analysis",
       org: "University Consortium for Applied Hypersonics",
       role: "Aerodynamics Team Member",
@@ -250,11 +281,15 @@ const PORTFOLIO = {
         "Added an internal honeycomb structure for conductive heat dissipation.",
         "Contributed to wind tunnel test protocols intended to compare computational predictions with experimental data."
       ],
-      media: []
+      media: [
+        { src: "images_optimized/covers/hypersonics.svg", caption: "Schematic, not simulation output: a blunt nose holds a detached bow shock ahead of it, while a sharp cone carries an attached oblique shock from the tip." }
+      ]
     },
 
     {
       id: "cfd-airfoil",
+      tileTitle: "Camber and thickness effects on stall",
+      tileLine: "Unsteady C_L 1.192 vs 0.768 steady past stall",
       cover: "images_optimized/covers/cfd-airfoil.jpg",
       title: "CFD Study of Camber and Thickness Effects on Stall",
       org: "Rutgers, computational study",
@@ -280,6 +315,8 @@ const PORTFOLIO = {
 
     {
       id: "dbf",
+      tileTitle: "AIAA Design/Build/Fly",
+      tileLine: "Ribs, stringers and landing gear; 12th of 107 teams, 2024",
       cover: "images_optimized/covers/dbf.jpg",
       title: "AIAA Design/Build/Fly Aircraft",
       org: "RU Airborne, Rutgers University",
@@ -304,6 +341,8 @@ const PORTFOLIO = {
 
     {
       id: "composites",
+      tileTitle: "Composite laminate strength",
+      tileLine: "Hashin and max stress criteria; optimum ply angle 33°",
       cover: "images_optimized/covers/composites.jpg",
       title: "Composite Laminate Strength Analysis",
       org: "Aerospace Materials (650:449), Prof. Mark Gurvich",
@@ -336,6 +375,8 @@ const PORTFOLIO = {
 
     {
       id: "phoneholder",
+      tileTitle: "Universal phone holder, GD&T",
+      tileLine: "Full ASME Y14.5 tolerance stack; course reference example",
       cover: "images_optimized/covers/phoneholder.jpg",
       title: "Universal Phone Holder",
       org: "Design of Mechanical Components (650:342)",
@@ -368,6 +409,8 @@ const PORTFOLIO = {
 
     {
       id: "cantilever",
+      tileTitle: "Cantilever stress and fatigue life",
+      tileLine: "Fatigue life 35,544 vs 10,251 cycles by stress criterion",
       cover: "images_optimized/covers/cantilever.jpg",
       title: "Cantilever Beam Stress and Fatigue Life",
       org: "Rutgers, finite element study",
