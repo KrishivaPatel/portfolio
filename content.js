@@ -171,30 +171,127 @@ const PORTFOLIO = {
 
     {
       id: "actuator",
+      tileTitle: "Pulsed-air actuator, active flow control",
+      tileLine: "Design 2 R2 in CAD; 155 m/s pulsed jet peak in CFD at a 4 psig plenum",
       cover: "images_optimized/covers/actuator.jpg",
       title: "Pulsed-Air Actuator for Active Flow Control",
       org: "Rutgers Dept. of Mechanical & Aerospace Engineering",
       role: "NASA Space Grant Fellow (2026–27) | Research Lead, Design & CFD (from Undergraduate Researcher)",
       dates: "Mar 2025 – Present",
       group: "Aerodynamics & Flow Control",
-      tools: ["ANSYS Fluent", "SolidWorks", "CFD"],
+      tools: ["SolidWorks", "ANSYS Fluent", "ANSYS Mechanical", "MATLAB"],
       specs: [
         { k: "Program budget", v: "$45,000 (department, state grant, NASA Space Grant Fellowship)" },
         { k: "Fellowship",     v: "NJSGC Academic Year award, 2026–27" },
-        { k: "Jet velocity",   v: "150 – 200 m/s" },
-        { k: "Modulation",     v: "10 – 1000 Hz" },
-        { k: "Tools",          v: "ANSYS Fluent, CFX, SolidWorks" },
+        { k: "Status",         v: "Design 2 R2 complete in CAD and simulation, Dec 2026. Not yet fabricated or tested" },
+        { k: "Operating point", v: "4 psig plenum, 3,000 rpm, two-slot disk, 100 Hz" },
+        { k: "Jet speed (2D CFD)", v: "155 m/s peak exit average, 108 m/s mean over the open time; target band 150 – 200 m/s" },
+        { k: "Blowing ratio Cb", v: "Mean 1.79 to 1.16 at 4 psig across 60 – 90 m/s; 2.06 at 10 psig and 90 m/s; target about 2" },
+        { k: "Pulse rate",     v: "10 – 200 Hz with two slots (300 – 6,000 rpm); 500 Hz with ten slots at 3,000 rpm" },
+        { k: "Assembly",       v: "370 components, 811 mates, 0 mate errors (bolt-in valve plate version)" },
+        { k: "Software",       v: "SolidWorks 2025, Ansys Student 2026 R1 (Fluent, Mechanical), MATLAB R2025b" },
         { k: "Tolerancing",    v: "ASME Y14.5 (2009 to date, 2018 going forward)" }
       ],
-      summary: "A deployable flow control device intended to replace the fixed chines on a commercial engine nacelle. A chine is fixed geometry that sheds a vortex to keep flow attached over the wing at high angle of attack. It is needed at takeoff and landing but adds drag for the rest of the flight. The actuator would be used only when needed.",
+      summary: "A deployable flow control device intended to replace the fixed chines on a commercial engine nacelle. A chine is fixed geometry that sheds a vortex to keep flow attached over the wing at high angle of attack. It is needed at takeoff and landing but adds drag for the rest of the flight. The actuator would be used only when needed. A slotted disk spins under a plate slot and opens it twice per revolution, so air from a small plenum leaves the slot as a train of short jets. Every result on this page is from simulation or hand models: nothing has been built yet.",
       bullets: [
         "I am responsible for the CFD and the parametric CAD, and I tolerance the drawings for the intended manufacturing process.",
         "The first design was dropped. It met performance targets in simulation, but its external compressor feed coupled jet pressure to modulation frequency, and a manufacturability review with engineers from Calspan and GE found it impractical to manufacture.",
-        "The second design uses a localized plenum at the actuator, which separates pressure generation from flow modulation and can be machined.",
-        "The aerodynamic concept was reviewed by two former Boeing engineers, one a Technical Fellow.",
-        "Fabrication and wind tunnel testing are planned for 2026–27."
+        "The second design uses a localized plenum at the actuator, which separates pressure generation from flow modulation and can be machined. The aerodynamic concept was reviewed by two former Boeing engineers, one a Technical Fellow.",
+        "Revision R2 (December 2026) answers every item of the advisor design review: a one-piece 3/8 in acrylic top, a brushless DC motor in place of the stepper, no brush seal (the disk runs on the plate with a shim-set gap and PTFE dry film), a spring-loaded telescoping axle on an R8 thrust bearing, an 8 in Schedule 40 aluminium pipe plenum between slip-on flanges, and a bolt-in valve plate. The valve plate exists because the slot and bearing pocket sit 24 in from every edge of the 48.5 in bottom plate, out of reach of a mill or wire EDM.",
+        "Structural checks in Ansys Mechanical at the 70 psig bound: the disk peaks at about 4,300 psi against a 6061-T6 yield of about 40,000 psi, and the valve plate bulges 0.0063 in. With two slots the pulse rate stays below the first rotor mode (324 Hz) up to 6,000 rpm.",
+        "2D pulsed CFD (Fluent sliding mesh) at 4 psig and 3,000 rpm: the exit speed peaks at 155 m/s about 350 microseconds into the pass and a starting vortex pair leaves the slot after each pulse. The 150 to 200 m/s band is reached by the peak of each pulse, not by its mean.",
+        "Slot-count study, nine cases: the pulse is set by how long the slot is open, not by the number of slots. Passes of about 360 microseconds or longer reach the band; at 6,000 rpm every disk peaks near 130 m/s. Two and ten slots at 3,000 rpm give the same first pulse within about 1 percent, so the recommendation is to build the two-slot disk first.",
+        "Ports in a row along the flow: in a 2D section, firing each port 1.2 puff travel times after the one upstream gives 1.68 times the downstream peak of one port for three ports. With true-size ports in 3D the same delay gives 1.04 times, because each puff lifts off the wall as a vortex ring and passes over the next port. 3D cases with delays matched to the faster lifted puffs are running now.",
+        "Model checks: a mesh 1.5 times finer changes the baseline by 1.3 percent or less, halving the time step changes peak flux by 2 percent or less, and the second computer reproduced the first exactly before its cases were accepted.",
+        "Next: advisor decisions on the disk, regulator range and target definition, then procurement, fabrication, bench characterization and wind tunnel testing in spring 2027."
       ],
-      media: [{src: "images_optimized/Research_Full.png", caption: "Isometric concept render with partial transparency" }]
+      galleries: [
+        {
+          title: "Schedule",
+          intro: "The program from the first design to the 2027 deliverables, and a day-by-day view of the December 2026 revision. Planned dates are estimates until the design is frozen.",
+          items: [
+            { src: "images_optimized/actuator/gantt.svg", wide: true, tag: "Schedule", title: "Program Gantt chart", caption: "Done, in progress, planned and milestones, as of Dec 22, 2026." }
+          ]
+        },
+        {
+          title: "Design 2 R2 CAD",
+          intro: "SolidWorks views of the bolt-in valve plate assembly, two-slot disk configuration unless noted. The whole assembly uses McMaster models plus machined, sourced or printed parts, with regular mates throughout.",
+          items: [
+            { src: "images_optimized/actuator/cad-rig-iso.jpg", tag: "Assembly", title: "Test rig", caption: "48 in clear acrylic chamber on the bench, with the actuator and plumbing under the table." },
+            { src: "images_optimized/actuator/cad-rig-below.jpg", tag: "Assembly", title: "Test rig from below", caption: "Actuator stack, filter-regulator and supply lines hung under the table." },
+            { src: "images_optimized/actuator/cad-section.jpg", tag: "Section", title: "Section through the axle", caption: "Plenum, disk under the valve plate, telescoping axle with its internal spring, bearings, shaft seal, coupling and motor." },
+            { src: "images_optimized/actuator/cad-wedge.jpg", tag: "Section", title: "Wedge cut through the actuator", caption: "Quarter cut through the axle centreline, display only." },
+            { src: "images_optimized/actuator/cad-stack.jpg", tag: "Assembly", title: "Actuator stack", caption: "Valve plate, flange stack and 8 in plenum pipe, machined flange cap, drive below." },
+            { src: "images_optimized/actuator/cad-rotor-section.jpg", tag: "Section", title: "Rotating group and drive", caption: "Spring-loaded telescoping axle (3/4 in, 2.25 in engagement), dowel pin and key, flexible coupling to the brushless motor." },
+            { src: "images_optimized/actuator/cad-under-table.jpg", tag: "Assembly", title: "Under the table", caption: "Bottom plate with the actuator stack, filter-regulator, solenoid valve, smoke and vent valves and tubing." },
+            { src: "images_optimized/actuator/cad-plumbing.jpg", tag: "Assembly", title: "Air and smoke plumbing", caption: "Supply plumbing and valves, with the plenum flanges for reference." },
+            { src: "images_optimized/actuator/cad-frame.jpg", tag: "Assembly", title: "Chamber frame", caption: "Side panels hidden: corner posts, angle rails, clamp strips, top and bottom plates. Every screw is reachable from outside with the walls up." },
+            { src: "images_optimized/actuator/cad-disk-2slot.jpg", tag: "Part", title: "Disk, two slots", caption: "Two 0.25 x 0.709 in slots at r = 2.6234 in, with 0.45 in relief pockets so the slots can be milled." },
+            { src: "images_optimized/actuator/cad-disk-10slot.jpg", tag: "Part", title: "Disk, ten slots", caption: "One of five disk configurations kept in the same part for the slot-count study." },
+            { src: "images_optimized/actuator/cad-valve-plate.jpg", tag: "Part", title: "Valve plate from below", caption: "15.92 in bolt-in plate in cast aluminium tooling plate, carrying the 0.050 in jet slot and the bearing pocket." },
+            { src: "images_optimized/actuator/cad-flange-cap.jpg", tag: "Part", title: "Flange cap", caption: "Machined flange cap that closes the bottom of the plenum. The motor plate hangs below it on standoffs." }
+          ]
+        },
+        {
+          title: "Structural checks",
+          intro: "Ansys Mechanical (Student 2026 R1), at the 70 psig bound or the stated load. No part is near its strength limit.",
+          items: [
+            { src: "images_optimized/actuator/fea-valve-plate.jpg", tag: "Structural", title: "Valve plate, 70 psig plenum", caption: "8,140 psi peak and 0.0063 in bulge, against a tooling plate yield of about 15,000 psi. About 0.0004 in at the 4 psig operating point." },
+            { src: "images_optimized/actuator/fea-disk-10slot.jpg", tag: "Structural", title: "Ten-slot disk, 6,000 rpm and 10 psi", caption: "4,340 psi peak and 0.0025 in rim lift, against a 6061-T6 yield of about 40,000 psi." },
+            { src: "images_optimized/actuator/fea-rotor-mode1.jpg", tag: "Modal", title: "Rotating group, first mode", caption: "Two-slot rotor modes at 324, 871, 893 and 1,332 Hz. With ten slots the pulse rate crosses the first mode near 2,060 rpm, so the speed is chosen away from it." },
+            { src: "images_optimized/actuator/fea-acrylic-wall.jpg", tag: "Structural", title: "3/8 in acrylic wall at relief pressure", caption: "2,820 psi peak principal stress and 0.20 in bulge at 0.075 psi. That is above the long-term crazing level for acrylic, so the chamber is not held at relief pressure for long." }
+          ]
+        },
+        {
+          title: "Jet and pulse CFD",
+          intro: "2D Fluent models of the disk passing under the 0.050 x 0.709 in plate slot, results scaled to the slot length.",
+          items: [
+            { src: "images_optimized/actuator/cfd-pulse-velocity.jpg", tag: "Flow", title: "Pulsed jet, 300 microseconds into the pass", caption: "Velocity at 4 psig and 3,000 rpm. The slot is open for about 360 microseconds per pass." },
+            { src: "images_optimized/actuator/cfd-pulse-vorticity.jpg", tag: "Flow", title: "After the pulse, 1.2 ms", caption: "With the slot closed the jet head rolls up into a vortex pair that separates and travels upward, slowing from about 30 to about 12 m/s." },
+            { src: "images_optimized/actuator/plot-pulse-monitors.jpg", tag: "Monitors", title: "Pulse monitors", caption: "Slot flow, centreline speed and chamber peak through one pass for each pulsed case. The exit average peaks at 155 m/s and the centreline at 212 m/s." },
+            { src: "images_optimized/actuator/cfd-70psig-mach.jpg", tag: "Flow", title: "70 psig bound, slot held open", caption: "Choked slot and an underexpanded jet with shock cells near 570 m/s. Used only to size parts." },
+            { src: "images_optimized/actuator/plot-face-gap.jpg", tag: "Model", title: "Disk face gap and leakage", caption: "Thin-film model: about 2.2 scfm through a 0.005 in gap at 4 psig against 0.25 scfm of pulsed flow, so the disk runs on the plate and the shim starts small." }
+          ]
+        },
+        {
+          title: "Slot-count study",
+          intro: "Nine 2D cases at 4 psig: 2, 4 and 10 slots, 600 to 6,000 rpm, and slot widths of 0.125, 0.25 and 0.5 in. A mesh 1.5 times finer changes the baseline by at most 1.3 percent.",
+          items: [
+            { src: "images_optimized/actuator/plot-slot-study.jpg", tag: "Study", title: "Exit speed, every case", caption: "Passes of about 360 microseconds or longer reach the 150 to 200 m/s band on their peak. Passes of 180 to 210 microseconds end before the jet has formed." },
+            { src: "images_optimized/actuator/plot-slot-tradeoff.jpg", tag: "Study", title: "Slot count trade-off", caption: "Motor speed, jet-on fraction and air use against slot count. Ten slots give 500 Hz at 3,000 rpm with the same pulse, at about five times the air." }
+          ]
+        },
+        {
+          title: "Crossflow and ports in a row",
+          intro: "The same slot and valve blowing into a boundary layer on a flat plate across an assumed 60 to 90 m/s takeoff and approach envelope (737-800 size nacelle), then several ports in a row along the flow in a 2D section.",
+          items: [
+            { src: "images_optimized/actuator/plot-cb-envelope.jpg", tag: "Crossflow", title: "Blowing ratio across the envelope", caption: "Mean Cb falls from 1.79 at 60 m/s to 1.16 at 90 m/s at 4 psig. Raising the plenum to 10 psig brings it to 2.06 at 90 m/s." },
+            { src: "images_optimized/actuator/plot-delay-sweep.jpg", tag: "Row", title: "Two ports, firing delay sweep", caption: "Best delay 1.2 travel times (1,380 microseconds at 75 m/s), within 5 percent from 0.8 to 1.4. Spacing divided by free-stream speed is the worst choice." },
+            { src: "images_optimized/actuator/plot-port-count.jpg", tag: "Row", title: "Number of ports", caption: "At the best delay two, three and four ports give 1.22, 1.68 and 1.90 times the peak of one port. Fired together they add under 10 percent." },
+            { src: "images_optimized/actuator/plot-row-conditions.jpg", tag: "Row", title: "Three ports across conditions", caption: "Ratio of three ports to one from 1.53 to 2.10 over speed, pressure and boundary layer thickness; 1.15 with ports 4 in apart." }
+          ]
+        },
+        {
+          title: "True-size ports in 3D (in progress)",
+          intro: "Half of a flat patch with the ports at full size, 449,658 cells for one port and 733,374 for three. Two timing cases with shorter delays are running, and more 3D runs finish Dec 23, 2026; this section will be updated with them.",
+          items: [
+            { src: "images_optimized/actuator/cfd-3d-one-port.jpg", tag: "3D", title: "One port, 1.2 ms after firing", caption: "Vortex cores (Q = 2e6 1/s²) coloured by speed. The puff lifts off as a vortex ring with a pair of streamwise vortices and stands 0.88 in high, 2.7 times its height in 2D." },
+            { src: "images_optimized/actuator/cfd-3d-three-ports.jpg", tag: "3D", title: "Three ports at the 2D delay", caption: "Each lifted puff passes over the next port and the puffs stay separate." },
+            { src: "images_optimized/actuator/plot-3d-row-ratio.jpg", tag: "3D", title: "Row against one port: 2D, thin check, 3D", caption: "The delayed row's gain appears in both 2D solutions and is absent in 3D (1.01 to 1.04), so the loss comes from the finite slot length and not the mesh." },
+            { src: "images_optimized/actuator/plot-3d-frames.jpg", tag: "3D", title: "Puff passing over the next port", caption: "Vorticity on the symmetry plane as port 2 fires and 400 microseconds later. The jet from port 2 forms beneath and behind the lifted puff." },
+            { src: "images_optimized/actuator/plot-3d-circulation.jpg", tag: "3D", title: "Streamwise circulation downstream", caption: "1.11 to 1.19 times one port with the delay. Streamwise vorticity is what a chine supplies." }
+          ]
+        }
+      ],
+      media: [
+        { src: "images_optimized/actuator/cad-rig-iso.jpg", caption: "Design 2 R2 test rig in SolidWorks, Dec 2026: 48 in acrylic chamber, actuator and plumbing under the table" },
+        { src: "images/actuator_n2_3000rpm_combined.mp4", poster: "images_optimized/actuator/poster_n2_3000rpm_combined.jpg", caption: "Two slots at 3,000 rpm (100 Hz), 4 psig: vorticity and velocity on fixed colour scales, with the slot exit speed plotted live. 2D Fluent sliding mesh." },
+        { src: "images/actuator_n10_3000rpm_combined.mp4", poster: "images_optimized/actuator/poster_n10_3000rpm_combined.jpg", caption: "Ten slots at 3,000 rpm (500 Hz): the same first pulse as two slots, repeated five times as often." },
+        { src: "images/actuator_n10_6000rpm_combined.mp4", poster: "images_optimized/actuator/poster_n10_6000rpm_combined.jpg", caption: "Ten slots at 6,000 rpm (1,000 Hz): the slot is open for 182 microseconds and each pulse peaks near 130 m/s, below the band." },
+        { src: "images_optimized/Research_Full.png", caption: "Isometric concept render with partial transparency" },
+        { src: "images/Disk_R5.pdf", caption: "Disk R5 manufacturing drawing" },
+        { src: "images/Valve_Plate_R1.pdf", caption: "Valve plate R1 manufacturing drawing" }
+      ]
     },
 
     {
