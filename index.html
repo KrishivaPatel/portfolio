@@ -153,6 +153,7 @@ figcaption{font-size:13.5px;line-height:1.5;color:var(--sub)}
 .sim{overflow:hidden;display:flex;flex-direction:column}
 .sim a.im{display:block;aspect-ratio:16/9;background:#1E1F22;border-bottom:1px solid var(--line)}
 .sim a.im img{width:100%;height:100%;object-fit:cover}
+.sim.wide{grid-column:1/-1}.sim.wide a.im{aspect-ratio:auto}.sim.wide a.im img{height:auto;object-fit:contain}
 .sim figcaption{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px}
 .sim .tg{font-size:12.5px;color:var(--dim)}
 .sim .t{font-size:14.5px;font-weight:600;color:var(--text);line-height:1.35}
@@ -305,7 +306,7 @@ figcaption{font-size:13.5px;line-height:1.5;color:var(--sub)}
     const lead = media.length && !isPdf(media[0].src) ? media.shift() : null;
     const pics = media.filter(m => !isPdf(m.src) && !isVideo(m.src)), vids = media.filter(m => isVideo(m.src)), docs = media.filter(m => isPdf(m.src));
     const gal = (p.galleries||[]).map(g => `<section class="sec"><h2>${esc(g.title)}</h2>${g.intro ? `<p>${esc(g.intro)}</p>` : ""}
-      <div class="mgrid">${g.items.map(i => `<figure class="sim card"><a class="im" href="${url(i.src)}" target="_blank" rel="noopener" aria-label="Open full size: ${esc(i.title)}"><img src="${url(i.src)}" alt="${esc(i.title)}" loading="lazy"></a>
+      <div class="mgrid">${g.items.map(i => `<figure class="sim card${i.wide ? " wide" : ""}"><a class="im" href="${url(i.src)}" target="_blank" rel="noopener" aria-label="Open full size: ${esc(i.title)}"><img src="${url(i.src)}" alt="${esc(i.title)}" loading="lazy"></a>
         <figcaption>${i.tag ? `<span class="tg">${esc(i.tag)}</span>` : ""}<span class="t">${esc(i.title)}</span><span>${esc(i.caption||"")}</span></figcaption></figure>`).join("")}</div></section>`).join("");
     const n = order[(order.indexOf(id) + 1) % order.length], np = byId[n];
     return `${nav()}<main class="page">
