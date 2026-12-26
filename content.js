@@ -1,6 +1,6 @@
 const PORTFOLIO = {
 
-  order: ["actuator", "engine", "biplane", "regen", "windtunnel", "dbf", "phoneholder", "hypersonics", "composites", "cfd-airfoil", "bfs", "cantilever"],
+  order: ["actuator", "engine", "biplane", "regen", "turbofan", "windtunnel", "dbf", "phoneholder", "hypersonics", "composites", "cfd-airfoil", "bfs", "cantilever"],
 
   profile: {
     name: "Krishiv Patel",
@@ -135,6 +135,54 @@ const PORTFOLIO = {
       ],
       media: [
         { src: "images/rrpl_cold_flow.mp4", poster: "images_optimized/rrpl_cold_flow_poster.jpg", caption: "Cold flow test of the lab engine on the RRPL test stand" }
+      ]
+    },
+
+    {
+      id: "turbofan",
+      tileLine: "In progress: about 29 kN dry and 43 kN with the afterburner",
+      cover: "images_optimized/covers/turbofan.jpg",
+      title: "Two-Spool Afterburning Turbofan Engine",
+      org: "CAD, in progress",
+      role: "",
+      dates: "Dec 2026 – Present",
+      group: "Propulsion & Fluid Systems",
+      tools: ["SolidWorks (Certified SolidWorks Professional, CSWP)"],
+      summary: "The engine is sized for about 29 kN (6,600 lbf) of static thrust dry and 43 kN (9,800 lbf) with the afterburner. It is a design study: the model is not finished, no hardware exists and nothing has been physically tested.",
+      bullets: [
+        "System architecture: Selected a turbofan over a turbojet to balance thrust-to-weight performance and fuel efficiency for a light fighter application, incorporating a thrust-vectoring exhaust nozzle with fine external paneling.",
+        "Functional mechanisms: Working mechanical assemblies across both rotating spools, 60 variable stator vanes and an 18-flap-pair variable-area nozzle throat, with vectoring kinematics checked on a two-flap test model.",
+        "Parametric design intent: Set the design goal, following CSWP-standard modeling and mating practices, of letting component dimensions change without breaking mate references."
+      ],
+      galleries: [
+        {
+          title: "What it is",
+          intro: "Air passes a three-stage fan and splits. Two thirds goes through the core: two axial compressor stages, a centrifugal impeller, an annular combustor, a single-stage high-pressure turbine and a two-stage low-pressure turbine. The rest goes around it. The streams meet in a 12-lobe mixer, pass the afterburner and leave through a convergent-divergent nozzle. At sea level static the engine takes in 44.2 kg/s at a bypass ratio of 0.5, a pressure ratio of 14.9 and a turbine inlet temperature of 1,549 K. It is about 3.5 m long, with an estimated weight of 788 kg.",
+          items: [
+            { src: "images_optimized/turbofan/section-lengthwise.jpg", title: "Section through the engine", caption: "Fan on the left, nozzle on the right." }
+          ]
+        },
+        {
+          title: "How the mechanisms work",
+          items: [
+            { src: "images_optimized/turbofan/variable-vanes.jpg", title: "Variable vanes", caption: "One actuator turns a shaft that drives two rings, and the rings swing 60 vanes through small levers." },
+            { src: "images_optimized/turbofan/rear-three-quarter.jpg", title: "Nozzle throat", caption: "Six actuators slide a ring 29 mm. Its links swing 18 pairs of flaps together, so the throat opens when the afterburner needs more area." },
+            { src: "images_optimized/turbofan/rear-into-nozzle.jpg", title: "Thrust vectoring", caption: "Three actuators tilt a second ring to point the outer flaps, by 7° with the throat closed and 12° with it open." }
+          ]
+        },
+        {
+          title: "How it was checked",
+          intro: "Motion: the fan and both spools turned in motion studies with no overlaps at the positions checked. The 60 vanes were dragged through their full range. The nozzle throat was stepped through 17 positions with no errors. Strength and heat: mostly hand calculations, with some small finite element models. There is no CFD and no whole-engine analysis. Real engines: thrust per unit of airflow is within 1 % of the Honeywell F124. The estimated weight is 28 % above the related F125. The checks changed the design. The first low-pressure shaft had a bending resonance within 4 % of running speed, so it became wider and thinner. A fit check found 84 screws that could never have been pushed in during assembly.",
+          items: []
+        },
+        {
+          title: "Limits",
+          intro: "On December 25, 668 of 1,004 custom parts existed. Most pipes, brackets and wiring are open. Vectoring has been checked on a two-flap test model only, not in the full ring. The spool motion studies were not repeated after later core changes. Calculated stress in a small zone of the impeller is above yield (640 against 610 MPa). The nozzle seals would overheat in full afterburning, so its temperature is limited, at a cost of about 2 % of static thrust. Performance comes from one design point with assumed component efficiencies.",
+          items: []
+        }
+      ],
+      media: [
+        { src: "images_optimized/turbofan/front-three-quarter.jpg", caption: "The lower half of the bypass duct is left off and some pipes have no brackets yet." }
       ]
     },
 
