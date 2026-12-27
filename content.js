@@ -219,30 +219,69 @@ const PORTFOLIO = {
 
     {
       id: "actuator",
+      tileTitle: "Pulsed-air actuator",
+      tileLine: "In design: target jets of 150–200 m/s at 10–1000 Hz",
       cover: "images_optimized/covers/actuator.jpg",
       title: "Pulsed-Air Actuator for Active Flow Control",
       org: "Rutgers Dept. of Mechanical & Aerospace Engineering",
       role: "NASA Space Grant Fellow (2026–27) | Research Lead, Design & CFD (from Undergraduate Researcher)",
       dates: "Mar 2025 – Present",
       group: "Aerodynamics & Flow Control",
-      tools: ["ANSYS Fluent", "SolidWorks", "CFD"],
-      specs: [
-        { k: "Program budget", v: "$45,000 (department, state grant, NASA Space Grant Fellowship)" },
-        { k: "Fellowship",     v: "NJSGC Academic Year award, 2026–27" },
-        { k: "Jet velocity",   v: "150 – 200 m/s" },
-        { k: "Modulation",     v: "10 – 1000 Hz" },
-        { k: "Tools",          v: "ANSYS Fluent, CFX, SolidWorks" },
-        { k: "Tolerancing",    v: "ASME Y14.5 (2009 to date, 2018 going forward)" }
-      ],
-      summary: "A deployable flow control device intended to replace the fixed chines on a commercial engine nacelle. A chine is fixed geometry that sheds a vortex to keep flow attached over the wing at high angle of attack. It is needed at takeoff and landing but adds drag for the rest of the flight. The actuator would be used only when needed.",
+      tools: ["ANSYS Fluent", "ANSYS CFX", "SolidWorks"],
+      summary: "The actuator is meant to replace the fixed chines on a commercial engine nacelle. A chine sheds a vortex that keeps flow attached over the wing at high angle of attack, which matters at takeoff and landing, but it adds drag for the rest of the flight. The actuator would make that vortex with pulsed air only when it is needed. The design targets are jets of 150–200 m/s pulsed at 10–1000 Hz. Nothing has been built or tested yet.",
       bullets: [
-        "I am responsible for the CFD and the parametric CAD, and I tolerance the drawings for the intended manufacturing process.",
-        "The first design was dropped. It met performance targets in simulation, but its external compressor feed coupled jet pressure to modulation frequency, and a manufacturability review with engineers from Calspan and GE found it impractical to manufacture.",
-        "The second design uses a localized plenum at the actuator, which separates pressure generation from flow modulation and can be machined.",
-        "The aerodynamic concept was reviewed by two former Boeing engineers, one a Technical Fellow.",
-        "Fabrication and wind tunnel testing are planned for 2026–27."
+        "Design and CFD: I am responsible for the CFD and the parametric CAD, and I tolerance the drawings for the intended machining process to ASME Y14.5.",
+        "Redesign: The first design fed the jets from an external compressor, which tied jet pressure to pulse frequency. A manufacturability review with engineers from Calspan and GE found it impractical to make, so it was dropped. The second design puts a plenum at the actuator, which separates pressure from pulsing and can be machined.",
+        "Review and funding: Two former Boeing engineers, one a Technical Fellow, reviewed the aerodynamic concept. The program has a $45,000 budget from the department, a state grant and an NJSGC Academic Year fellowship for 2026–27."
       ],
-      media: [{src: "images_optimized/Research_Full.png", caption: "Isometric concept render with partial transparency" }]
+      galleries: [
+        {
+          title: "What it is",
+          intro: "Air sits in a plenum under a bolt-in valve plate that has a narrow jet slot cut through it. A disk with its own slots spins against the underside of the plate. Each time a disk slot passes the jet slot, a short pulse of air leaves the plate, and the motor speed and the number of disk slots set the pulse rate. Plenum pressure sets the jet speed, independently of the pulse rate.",
+          rows: [
+            [
+              { src: "images_optimized/actuator2/section.jpg", ratio: 0.988, title: "Section through the axle", caption: "Valve plate on top, plenum below it, then the drive and motor." },
+              { src: "images_optimized/actuator2/wedge.jpg", ratio: 0.653, title: "Wedge cut", caption: "A quarter cut through the centreline." }
+            ]
+          ]
+        },
+        {
+          title: "How the parts work",
+          rows: [
+            [
+              { src: "images_optimized/actuator2/valve-plate.jpg", ratio: 1.568, title: "Valve plate from below", caption: "The jet slot and the bearing pocket are machined into one plate, so the plate can be swapped without touching the rest of the stack." }
+            ],
+            [
+              { src: "images_optimized/actuator2/drive.jpg", ratio: 0.526, title: "Drive", caption: "A spring in a telescoping axle holds the disk against the plate." },
+              { src: "images_optimized/actuator2/disk.jpg", ratio: 1.508, title: "Slotted disk", caption: "Relief pockets at the ends of each slot let it be milled. The same part holds several slot counts for testing." }
+            ]
+          ]
+        },
+        {
+          title: "Test rig",
+          intro: "The actuator fires into a clear acrylic chamber on a bench so the pulses can be seen with smoke. The actuator stack, filter-regulator, valves and tubing hang under the table.",
+          rows: [
+            [
+              { src: "images_optimized/actuator2/rig.jpg", ratio: 0.794, title: "Chamber on the bench", caption: "Actuator under the table, firing up through the floor of the chamber." },
+              { src: "images_optimized/actuator2/frame.jpg", ratio: 0.881, title: "Chamber frame", caption: "Side panels hidden. Every screw can be reached from outside with the walls up." }
+            ],
+            [
+              { src: "images_optimized/actuator2/under-table.jpg", ratio: 1.495, title: "Under the table", caption: "Bottom plate with the actuator stack, filter-regulator, solenoid valve, smoke and vent valves." }
+            ]
+          ]
+        },
+        {
+          title: "How it was checked",
+          intro: "Parts were sized with hand calculations and finite element models, and the pulsed jet was studied in 2D and 3D CFD in ANSYS Fluent. Those results are with my advisors for review and will be added here once they sign off.",
+          items: []
+        },
+        {
+          title: "Limits",
+          intro: "No hardware exists yet. The model is waiting on advisor review before parts go to manufacturing, and the jet speed and frequency above are design targets, not measurements. Fabrication and wind tunnel testing are planned for the 2026–27 fellowship year."
+          , items: []
+        }
+      ],
+      media: [{ src: "images_optimized/actuator2/stack-wide.jpg", caption: "Actuator stack: valve plate on the flanged plenum, with the motor below." }]
     },
 
     {
