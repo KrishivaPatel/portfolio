@@ -81,14 +81,13 @@ const PORTFOLIO = {
         { k: "Igniter",       v: "Estes F15-4 solid motor at the injector head" },
         { k: "Status",        v: "Redesign in progress. Head print planned for spring 2027, then cold flow and hot fire" },
         { k: "Team",          v: "8 engineers" },
-        { k: "My scope",      v: "Igniter integration in the injector head, test stand" }
+        { k: "My scope",      v: "Injector head redesign for head-end ignition" }
       ],
-      summary: "Senior design project: Ghost, RRPL's 750 lbf pressure-fed IPA/N2O engine, which an 8-person team is redesigning this year after its May 2026 hot fire. I am responsible for the igniter: I designed its integration into the new injector head (the solid motor boss, flame passage, and removable sleeve) and ran the thermal and structural analysis behind it. I am also designing the static test stand for cold flow and hot fire.",
+      summary: "Senior design project: Ghost, RRPL's 750 lbf pressure-fed IPA/N2O engine, which an 8-person team is redesigning this year after its May 2026 hot fire. I am responsible for the igniter: I designed its integration into the new injector head (the solid motor boss, flame passage, and removable sleeve) and ran the thermal and structural analysis behind it.",
       bullets: [
-        "Ghost hot fired in May 2026 and produced 50 lbf against a 750 lbf target. This semester I led the team that diagnosed the cause: ignition did not sustain in the chamber, combustion moved downstream of the throat, and the flow did not choke.",
+        "Ghost hot fired in May 2026 and produced 50 lbf against a 750 lbf target. This semester I led the ignition diagnosis: ignition did not sustain in the chamber.",
         "Last year's senior design team changed Ghost's injector from coax to pintle; as a junior on that project I was one of the students who proposed the change. The new head keeps last year's pintle passages, N2O orifices and film cooling holes; my work on it is the igniter integration and the thermal and structural analysis behind it. IPA cools the chamber through 54 regenerative channels, then passes through the head manifold and 6 radial slots and flows down the outside of the post as a sheet. N2O flows down the pintle bore and exits radially through 36 orifices into that sheet at 90 degrees.",
-        "For the May 2026 hot fire, Ghost was lit by a solid rocket motor at the nozzle end, as in previous years. The redesign moves the igniter, an Estes F15-4, to the injector head in a replaceable canister, so it fires down into the propellant spray and can be changed between hot fires without rebuilding the head. I am responsible for the igniter: sizing the flame hole into the chamber (set to 13/64 in. from an ANSYS Fluent sweep of hole diameter and motor throat diameter), a Fluent model of the exhaust path, and limiting heat transfer from the igniter into the IPA manifold.",
-        "Static test stand design, including the feed system and high-pressure operating procedures."
+        "For the May 2026 hot fire, Ghost was lit by a solid rocket motor at the nozzle end, as in previous years. The redesign moves the igniter, an Estes F15-4, to the injector head in a replaceable canister, so it fires down into the propellant spray and can be changed between hot fires without rebuilding the head. I am responsible for the igniter: sizing the flame hole into the chamber (set to 13/64 in. from an ANSYS Fluent sweep of hole diameter and motor throat diameter), a Fluent model of the exhaust path, and limiting heat transfer from the igniter into the IPA manifold."
       ],
       galleries: [
         {
@@ -380,7 +379,7 @@ const PORTFOLIO = {
       summary: "Team member for two and a half years, working on structures and aerodynamics.",
       bullets: [
         "Designed ribs, stringers, and landing gear as an aerostructures member, checking flight-critical components in SolidWorks.",
-        "Improved aerodynamic efficiency 20% by optimizing the mission-specific airfoil selection through iterative modeling in XFLR5 and ANSYS."
+        "Modeled candidate wing airfoils in XFLR5 and ANSYS to select the mission airfoil, comparing lift, drag, and stall."
       ],
       media: [
         { src: "images_optimized/Airborne.JPG", caption: "AIAA Design/Build/Fly aircraft during competition preparation" },
@@ -520,9 +519,9 @@ const PORTFOLIO = {
     dates: "Sep 2023 – May 2027",
     items: [
       "James J. Slade Scholar: graduate research program, 6 credits of graduate independent research (16:650:542, 16:650:543)",
-      "Dean's List, 4 semesters",
+      "GPA 3.5/4.00; Dean's List, 5 semesters",
       "NASA Space Grant Fellow, NJSGC Academic Year award, 2026–27",
-      "NASA L'SPACE Mission Concept Academy, Fall 2026: thermal subsystem engineer on a lunar south pole mission concept, through a NASA-reviewed PDR",
+      "NASA L'SPACE Mission Concept Academy, Fall 2026: thermal subsystem engineer on a lunar south pole rover concept, through the Preliminary Design Review",
       "Francisco Diaz-Masso Engineering Scholarship, NASA Space Grant Scholarship, Rutgers School of Engineering Scholarship",
       "Private Pilot Ground School completed; endorsed for FAA Private Pilot written examination"
     ],
@@ -536,6 +535,6 @@ const PORTFOLIO = {
     { group: "Analysis",  items: "ANSYS Fluent, ANSYS CFX, ANSYS Mechanical (Transient Thermal), XFLR5, MATLAB, Python, LabVIEW, classical lamination theory, composite failure criteria" },
     { group: "Design",    items: "SolidWorks, OnShape, ANSYS SpaceClaim, GD&T (ASME Y14.5-2018), design for manufacturability" },
     { group: "Experimental", items: "Wind tunnel testing and calibration, hot-wire anemometry, smoke flow visualization, data acquisition" },
-    { group: "Fabrication", items: "Shopbot CNC, laser cutting, FDM 3D printing (certified operator)" }
+    { group: "Fabrication", items: "laser cutting, FDM 3D printing, GD&T drawings and oversight for CNC machined parts" }
   ]
 };
