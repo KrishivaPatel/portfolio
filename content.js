@@ -380,7 +380,7 @@ const PORTFOLIO = {
       summary: "Team member for two and a half years, working on structures and aerodynamics.",
       bullets: [
         "Designed ribs and stringers as an aerostructures member, checking flight-critical components in SolidWorks.",
-        "Modeled candidate wing airfoils in XFLR5 and ANSYS to select the mission airfoil, comparing lift, drag, and stall."
+        "Compared lift, drag, and stall of candidate wing airfoils in XFLR5 to help select the mission airfoil; validated it in ANSYS."
       ],
       media: [
         { src: "images_optimized/Airborne.JPG", caption: "AIAA Design/Build/Fly aircraft during competition preparation" },
