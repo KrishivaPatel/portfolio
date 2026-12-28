@@ -364,7 +364,7 @@ const PORTFOLIO = {
     {
       id: "dbf",
       tileTitle: "AIAA Design/Build/Fly",
-      tileLine: "Ribs, stringers and landing gear; 12th of 107 teams, 2024",
+      tileLine: "Ribs and stringers; 12th of 107 teams, 2024",
       cover: "images_optimized/covers/dbf.jpg",
       title: "AIAA Design/Build/Fly Aircraft",
       org: "RU Airborne, Rutgers University",
@@ -374,12 +374,12 @@ const PORTFOLIO = {
       tools: ["SolidWorks", "XFLR5", "ANSYS"],
       specs: [
         { k: "Competition", v: "12th of 107, AIAA DBF 2024" },
-        { k: "My scope",    v: "Ribs, stringers, landing gear" },
+        { k: "My scope",    v: "Ribs, stringers, airfoil selection" },
         { k: "Aero tools",  v: "XFLR5, ANSYS" }
       ],
       summary: "Team member for two and a half years, working on structures and aerodynamics.",
       bullets: [
-        "Designed ribs, stringers, and landing gear as an aerostructures member, checking flight-critical components in SolidWorks.",
+        "Designed ribs and stringers as an aerostructures member, checking flight-critical components in SolidWorks.",
         "Modeled candidate wing airfoils in XFLR5 and ANSYS to select the mission airfoil, comparing lift, drag, and stall."
       ],
       media: [
