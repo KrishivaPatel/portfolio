@@ -172,7 +172,7 @@ const PORTFOLIO = {
         },
         {
           title: "How it was checked",
-          intro: "Motion: the fan and both spools turned in motion studies with no overlaps at the positions checked. The 60 vanes were dragged through their full range. The nozzle throat was stepped through 17 positions with no errors. Strength and heat: mostly hand calculations, with some small finite element models. There is no CFD and no whole-engine analysis. Real engines: thrust per unit of airflow is within 1 % of the Honeywell F124. The estimated weight is 28 % above the related F125. The checks changed the design. The first low-pressure shaft had a bending resonance within 4 % of running speed, so it became wider and thinner. A fit check found 84 screws that could never have been pushed in during assembly.",
+          intro: "Motion: the fan and both spools turned in motion studies with no overlaps at the positions checked. The 60 vanes were dragged through their full range. The nozzle throat was stepped through 17 positions with no errors. Strength and heat: mostly hand calculations, with some small finite element models. There is no CFD and no whole-engine analysis. Real engines: the estimated weight is 28 % above the Honeywell F125. The checks changed the design. The first low-pressure shaft had a bending resonance within 4 % of running speed, so it became wider and thinner. A fit check found 84 screws that could never have been pushed in during assembly.",
           items: []
         },
         {
