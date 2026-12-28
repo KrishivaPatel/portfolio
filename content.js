@@ -115,7 +115,7 @@ const PORTFOLIO = {
     {
       id: "regen",
       tileTitle: "Regenerative cooling, lab engine",
-      tileLine: "Chamber wall temperature 3% lower; hot fire May 2026",
+      tileLine: "Predicted chamber wall temperature 3% lower; hot fire May 2026",
       cover: "images_optimized/covers/regen.jpg",
       title: "Regenerative Cooling, 750 lbf Lab Engine",
       org: "Rutgers Rocket Propulsion Lab",
@@ -125,12 +125,12 @@ const PORTFOLIO = {
       tools: ["ANSYS Fluent", "SolidWorks", "MATLAB"],
       specs: [
         { k: "Engine",   v: "750 lbf, pressure-fed N2O/IPA" },
-        { k: "Result",   v: "3% reduction in chamber wall temperature" },
+        { k: "Result",   v: "3% reduction in predicted chamber wall temperature (thermal simulation)" },
         { k: "Milestone", v: "Hot fire, May 2026" }
       ],
       summary: "The lab's engine program, separate from Ghost, the senior design engine; both are 750 lbf class. I work on the regenerative cooling design.",
       bullets: [
-        "Coolant channel sizing and flow analysis. Design changes I contributed to reduced chamber wall temperature by 3%.",
+        "Coolant channel sizing and flow analysis. Design changes I contributed to reduced predicted chamber wall temperature by 3% in thermal simulation.",
         "The engine was hot fired in May 2026."
       ],
       media: [
