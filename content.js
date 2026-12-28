@@ -298,7 +298,7 @@ const PORTFOLIO = {
       summary: "Adapting the summer research campaign into a single-session experiment for the senior lab, which is required for all aerospace and mechanical seniors. The procedure has to work without the developers present.",
       bullets: [
         "Adapted the calibration and data reduction workflow from the summer campaign into a student test procedure, with its limitations documented.",
-        "Redesigning and reprinting the airfoil model set for repeated use.",
+        "Redesigned the 3D printed airfoil model set for repeated use.",
         "Working with the wind tunnel technician and two other developers."
       ],
       media: [
