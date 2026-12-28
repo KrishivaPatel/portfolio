@@ -342,7 +342,7 @@ const PORTFOLIO = {
       title: "CFD Study of Camber and Thickness Effects on Stall",
       org: "Rutgers, computational study",
       role: "Independent",
-      dates: "2026",
+      dates: "Sep 2025 – Oct 2025",
       group: "Aerodynamics & Flow Control",
       tools: ["ANSYS Fluent", "MATLAB"],
       specs: [
