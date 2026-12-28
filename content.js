@@ -97,7 +97,7 @@ const PORTFOLIO = {
           items: [
             { src: "images_optimized/sims/ghost-mach-0100.jpg", tag: "Flow", title: "Mach number, 0.100 in. flame hole", caption: "Igniter flame path with the original 0.100 in. hole through the head. The hole is the choked plane, which back-pressures the motor. ANSYS Fluent, 2D axisymmetric." },
             { src: "images_optimized/sims/ghost-mach-1364.jpg", tag: "Flow", title: "Mach number, 13/64 in. flame hole", caption: "Same model with the hole enlarged to 13/64 in., the size selected from an eight-case sweep of hole diameter and motor throat diameter." },
-            { src: "images_optimized/sims/ghost-boss-temp.jpg", tag: "Thermal", title: "Flame passage boss temperature at 10 s", caption: "Section through the boss: 316 stainless sleeve, air gap, AlSi10Mg head. Peak IPA-side wall temperature 361 K at the end of the run. ANSYS Fluent, transient." },
+            { src: "images_optimized/sims/ghost-boss-temp.jpg", tag: "Thermal", title: "Flame passage boss temperature at 10 s", caption: "Section through the boss: 316 stainless sleeve, air gap, AlSi10Mg head. ANSYS Fluent, transient." },
             { src: "images_optimized/sims/ghost-stress-whole.jpg", tag: "Structural", title: "Equivalent stress, whole head", caption: "Operating load case: 800 psi on the IPA-wetted faces and 300 psig on the chamber face. Peak 19,756 psi. ANSYS Mechanical, linear elastic AlSi10Mg." },
             { src: "images_optimized/sims/ghost-stress-wetted.jpg", tag: "Structural", title: "Equivalent stress, IPA-wetted faces", caption: "Same load case with the rest of the head shown transparent. The peak stress is on an IPA-wetted face." },
             { src: "images_optimized/sims/ghost-stress-section.jpg", tag: "Structural", title: "Section through the flame passage", caption: "IPA-only load case, cut through the flame passage axis. Peak 13,400 psi at the flame passage boss." }
@@ -150,7 +150,7 @@ const PORTFOLIO = {
       tools: ["SolidWorks (Certified SolidWorks Professional, CSWP)"],
       summary: "The engine is sized for about 29 kN (6,600 lbf) of static thrust dry and 43 kN (9,800 lbf) with the afterburner. It is a design study: the model is not finished, no hardware exists and nothing has been physically tested.",
       bullets: [
-        "System architecture: Selected a turbofan over a turbojet to balance thrust-to-weight performance and fuel efficiency for a light fighter application, incorporating a thrust-vectoring exhaust nozzle with fine external paneling.",
+        "System architecture: Selected a turbofan over a turbojet to balance thrust-to-weight performance and fuel efficiency, incorporating a thrust-vectoring exhaust nozzle with fine external paneling.",
         "Functional mechanisms: Working mechanical assemblies across both rotating spools, 60 variable stator vanes and an 18-flap-pair variable-area nozzle throat, with vectoring kinematics checked on a two-flap test model.",
         "Parametric design intent: Set the design goal, following CSWP-standard modeling and mating practices, of letting component dimensions change without breaking mate references."
       ],
