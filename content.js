@@ -52,7 +52,7 @@ const PORTFOLIO = {
     ],
     views: [
       { label: "CAD", src: "images_optimized/LRE_Showcase_poster.jpg", alt: "CAD render of the Ghost redesign", cutout: true },
-      { label: "Hot fire", video: "images/ghost_hotfire.mp4", src: "images_optimized/ghost_hotfire_poster.jpg", alt: "Ghost hot fire, May 2026" },
+      { label: "Hot fire", video: "images/ghost_hotfire.mp4", src: "images_optimized/ghost_hotfire_poster.jpg", alt: "Ghost hot fire, April 24, 2026" },
       { label: "Simulation", src: "images_optimized/sims/ghost-mach-1364.jpg", alt: "Mach number through the igniter flame passage, ANSYS Fluent" }
     ]
   },
@@ -83,11 +83,11 @@ const PORTFOLIO = {
         { k: "Team",          v: "8 engineers" },
         { k: "My scope",      v: "Injector head redesign for head-end ignition, vehicle integration, test stand" }
       ],
-      summary: "Senior design project: Ghost, RRPL's 750 lbf pressure-fed IPA/N2O engine, which an 8-person team is redesigning this year after its May 2026 hot fire. I am responsible for the igniter: I designed its integration into the new injector head (the solid motor boss, flame passage, and removable sleeve) and ran the thermal and structural analysis behind it.",
+      summary: "Senior design project: Ghost, RRPL's 750 lbf pressure-fed IPA/N2O engine, which an 8-person team is redesigning this year after its April 24, 2026 hot fire. I am responsible for the igniter: I designed its integration into the new injector head (the solid motor boss, flame passage, and removable sleeve) and ran the thermal and structural analysis behind it.",
       bullets: [
-        "Ghost hot fired in May 2026 and produced 50 lbf against a 750 lbf target. This semester I led the ignition diagnosis: ignition did not sustain in the chamber.",
+        "Ghost hot fired on April 24, 2026 and produced 50 lbf against a 750 lbf target. This semester I led the ignition diagnosis: ignition did not sustain in the chamber.",
         "Last year's senior design team changed Ghost's injector from coax to pintle; as a junior on that project I was one of the students who proposed the change. The new head keeps last year's pintle passages, N2O orifices and film cooling holes; my work on it is the igniter integration and the thermal and structural analysis behind it. IPA cools the chamber through 54 regenerative channels, then passes through the head manifold and 6 radial slots and flows down the outside of the post as a sheet. N2O flows down the pintle bore and exits radially through 36 orifices into that sheet at 90 degrees.",
-        "For the May 2026 hot fire, Ghost was lit by a solid rocket motor at the nozzle end, as in previous years. The redesign moves the igniter, an Estes F15-4, to the injector head in a replaceable canister, so it fires down into the propellant spray and can be changed between hot fires without rebuilding the head. I am responsible for the igniter: sizing the flame hole into the chamber (set to 13/64 in. from an ANSYS Fluent sweep of hole diameter and motor throat diameter), a Fluent model of the exhaust path, and limiting heat transfer from the igniter into the IPA manifold.",
+        "For the April 24, 2026 hot fire, Ghost was lit by a solid rocket motor at the nozzle end, as in previous years. The redesign moves the igniter, an Estes F15-4, to the injector head in a replaceable canister, so it fires down into the propellant spray and can be changed between hot fires without rebuilding the head. I am responsible for the igniter: sizing the flame hole into the chamber (set to 13/64 in. from an ANSYS Fluent sweep of hole diameter and motor throat diameter), a Fluent model of the exhaust path, and limiting heat transfer from the igniter into the IPA manifold.",
         "Vehicle integration and the static test stand are ongoing. I set the requirements for the flight integration bulkhead: 1,600 psi design pressure in G11 fiberglass, with a threaded-rod and through-hole layout. The test stand is being changed to match the integration design."
       ],
       galleries: [
@@ -106,7 +106,7 @@ const PORTFOLIO = {
       ],
       media: [
         { src: "images_optimized/LRE_Showcase_1080p.mp4", poster: "images_optimized/LRE_Showcase_poster.jpg", caption: "CAD showcase of the Ghost redesign: spin, exploded view, and section cutaway. Rendered from the Nov 26, 2026 assembly, not test footage." },
-        { src: "images/ghost_hotfire.mp4", poster: "images_optimized/ghost_hotfire_poster.jpg", caption: "Ghost hot fire, spring 2026. It made 50 lbf against a 750 lbf target: ignition did not sustain in the chamber, combustion moved downstream of the throat, and the flow never choked. The flame goes out about 4 s in while propellant keeps leaving the nozzle for another 6 s." },
+        { src: "images/ghost_hotfire.mp4", poster: "images_optimized/ghost_hotfire_poster.jpg", caption: "Ghost hot fire, April 24, 2026. It made 50 lbf against a 750 lbf target: ignition did not sustain in the chamber, combustion moved downstream of the throat, and the flow never choked. The flame goes out about 4 s in while propellant keeps leaving the nozzle for another 6 s." },
         { src: "images/ghost_regen_flow_test.mp4", narrow: true, poster: "images_optimized/ghost_regen_flow_test_poster.jpg", caption: "Water flow test through Ghost's regenerative cooling channels" },
         { src: "images_optimized/Pintle_LRE_Slide_1080p.mp4", poster: "images_optimized/Pintle_LRE_Slide_poster.jpg", caption: "Design sheet animation of the Ghost redesign, CAD as of Nov 26, 2026: section cut, exploded view, propellant paths, and the ignition sequence. The combustion shown is illustrative, not test data." }
       ]
