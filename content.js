@@ -115,7 +115,7 @@ const PORTFOLIO = {
     {
       id: "regen",
       tileTitle: "Regenerative cooling, lab engine",
-      tileLine: "Predicted chamber wall temperature 3% lower; hot fire May 2026",
+      tileLine: "Predicted chamber wall temperature 3% lower; hot fire April 24, 2026",
       cover: "images_optimized/covers/regen.jpg",
       title: "Regenerative Cooling, 750 lbf Lab Engine",
       org: "Rutgers Rocket Propulsion Lab",
@@ -126,12 +126,12 @@ const PORTFOLIO = {
       specs: [
         { k: "Engine",   v: "750 lbf, pressure-fed N2O/IPA" },
         { k: "Result",   v: "3% reduction in predicted chamber wall temperature (thermal simulation)" },
-        { k: "Milestone", v: "Hot fire, May 2026" }
+        { k: "Milestone", v: "Hot fire, April 24, 2026" }
       ],
       summary: "The lab's engine program, separate from Ghost, the senior design engine; both are 750 lbf class. I work on the regenerative cooling design.",
       bullets: [
         "Coolant channel sizing and flow analysis. Design changes I contributed to reduced predicted chamber wall temperature by 3% in thermal simulation.",
-        "The engine was hot fired in May 2026."
+        "The engine was hot fired on April 24, 2026."
       ],
       media: [
         { src: "images/rrpl_cold_flow.mp4", poster: "images_optimized/rrpl_cold_flow_poster.jpg", caption: "Cold flow test of the lab engine on the RRPL test stand" }
