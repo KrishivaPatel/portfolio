@@ -141,6 +141,10 @@ const PORTFOLIO = {
         "Helped with propulsion and structural design on the team's 2025-26 two-stage rocket, designed for 100,000 ft."
       ],
       media: [
+        { src: "images_optimized/solid-motors/motor_nozzle_section_close.png", caption: "Section view of the team's 98 mm solid motor in SolidWorks, showing the graphite nozzle insert" },
+        { src: "images_optimized/solid-motors/motor_section.png", caption: "The team's 98 mm solid motor assembly in SolidWorks", wide: true },
+        { src: "images_optimized/solid-motors/bulkhead_forward_interstage.png", caption: "Forward interstage bulkhead from the team's two-stage IREC 2025 rocket", wide: true, narrow: true },
+        { src: "images_optimized/solid-motors/rocket_2026_full.png", caption: "SolidWorks model of the team's 2025-26 two-stage rocket, designed for 100,000 ft", wide: true },
         { src: "images_optimized/rocket2.png", caption: "Team OpenRocket model of Jersey Devil, the rocket the 98 mm motors were simulated in" },
         { src: "images_optimized/rocket1.png", caption: "Side view of the team's Jersey Devil OpenRocket model, with center of gravity (blue) and center of pressure (red)" }
       ]

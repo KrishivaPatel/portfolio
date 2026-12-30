@@ -147,6 +147,7 @@ figure.m .fr{border-radius:12px;overflow:hidden;border:1px solid var(--line);bac
 figure.m .fr.svg{background:var(--well)}
 figure.m img,figure.m video{width:100%;height:auto}
 figure.m.narrow{max-width:340px}
+figure.m.wide{grid-column:1/-1}
 figcaption{font-size:13.5px;line-height:1.5;color:var(--sub)}
 .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .stack{display:flex;flex-direction:column;gap:24px}
@@ -295,9 +296,9 @@ figcaption{font-size:13.5px;line-height:1.5;color:var(--sub)}
     if (isPdf(m.src)) return `<div class="doc card"><button type="button" class="th" data-pdf="${esc(url(m.src))}" aria-label="Preview ${esc(m.caption || "PDF")}"><img src="${url(thumbOf(m.src))}" alt="" loading="lazy"></button>
       <div class="hd"><span class="kind">PDF</span><span class="nm">${esc(m.caption || m.src.split("/").pop())}</span>
       <div class="act"><button type="button" class="btn light" data-pdf="${esc(url(m.src))}">Preview here</button><a class="btn" href="${url(m.src)}" target="_blank" rel="noopener">Open in new tab</a></div></div></div>`;
-    if (isVideo(m.src)) return `<figure class="m${m.narrow ? " narrow" : ""}"><div class="fr"><video controls playsinline preload="${m.poster ? "none" : "metadata"}"${m.poster ? ` poster="${url(m.poster)}"` : ""} src="${url(m.src)}"></video></div>${cap}</figure>`;
+    if (isVideo(m.src)) return `<figure class="m${m.narrow ? " narrow" : ""}${m.wide ? " wide" : ""}"><div class="fr"><video controls playsinline preload="${m.poster ? "none" : "metadata"}"${m.poster ? ` poster="${url(m.poster)}"` : ""} src="${url(m.src)}"></video></div>${cap}</figure>`;
     const svg = /\.svg$/i.test(m.src);
-    return `<figure class="m${m.narrow ? " narrow" : ""}"><a class="fr${svg ? " svg" : ""}" href="${url(m.src)}" target="_blank" rel="noopener"><img src="${url(m.src)}" alt="${esc(m.caption||"")}" loading="lazy"></a>${cap}</figure>`;
+    return `<figure class="m${m.narrow ? " narrow" : ""}${m.wide ? " wide" : ""}"><a class="fr${svg ? " svg" : ""}" href="${url(m.src)}" target="_blank" rel="noopener"><img src="${url(m.src)}" alt="${esc(m.caption||"")}" loading="lazy"></a>${cap}</figure>`;
   }
   function project(id){
     const p = byId[id], media = (p.media||[]).slice();
