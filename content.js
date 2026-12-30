@@ -1,6 +1,6 @@
 const PORTFOLIO = {
 
-  order: ["actuator", "engine", "biplane", "regen", "turbofan", "windtunnel", "dbf", "phoneholder", "hypersonics", "composites", "cfd-airfoil", "bfs", "cantilever"],
+  order: ["actuator", "engine", "biplane", "solid-motors", "turbofan", "windtunnel", "dbf", "phoneholder", "hypersonics", "composites", "cfd-airfoil", "bfs", "cantilever"],
 
   profile: {
     name: "Krishiv Patel",
@@ -31,7 +31,7 @@ const PORTFOLIO = {
     ],
 
     intro: [
-      "My work covers two areas: CFD and design for experimental aerodynamics, and liquid propulsion. I am Head of Design on a 750 lbf bipropellant engine for senior design, and I have worked on regenerative cooling at the Rutgers Rocket Propulsion Lab since March 2025.",
+      "My work covers two areas: CFD and design for experimental aerodynamics, and rocket propulsion. I am Head of Design on a 750 lbf bipropellant engine for senior design, and I have worked on solid rocket motors at the Rutgers Rocket Propulsion Lab since March 2025.",
       "Each project page lists its scope, my role, the methods used, and the results."
     ]
   },
@@ -88,6 +88,7 @@ const PORTFOLIO = {
         "Ghost hot fired on April 24, 2026. Logged chamber pressure peaked at 33 psi against a 300 psig design. This semester I led the ignition diagnosis, which found that ignition did not hold in the chamber. The team's plumbing members separately found a frozen valve, so restricted propellant flow may also have contributed.",
         "Last year's senior design team changed Ghost's injector from coax to pintle; as a junior on that project I was one of the students who proposed the change. The new head keeps last year's pintle passages, N2O orifices and film cooling holes; my work on it is the igniter integration and the thermal and structural analysis behind it. IPA cools the chamber through 54 regenerative channels, then passes through the head manifold and 6 radial slots and flows down the outside of the post as a sheet. N2O flows down the pintle bore and exits radially through 36 orifices into that sheet at 90 degrees.",
         "For the April 24, 2026 hot fire, Ghost was lit by a solid rocket motor at the nozzle end, as in previous years. The redesign moves the igniter, an Estes F15-4, to the injector head in a replaceable canister, so it fires down into the propellant spray and can be changed between hot fires without rebuilding the head. I am responsible for the igniter: sizing the flame hole into the chamber (set to 13/64 in. from an ANSYS Fluent sweep of hole diameter and motor throat diameter), a Fluent model of the exhaust path, and limiting heat transfer from the igniter into the IPA manifold.",
+        "As a junior on last year's team, I worked on Ghost's regenerative cooling: channel sizing and flow analysis. The resulting design changes reduced predicted chamber wall temperature by 3% in thermal simulation.",
         "Vehicle integration and the static test stand are ongoing. I set the requirements for the flight integration bulkhead: 1,600 psi design pressure in G11 fiberglass, with a threaded-rod and through-hole layout. The test stand is being changed to match the integration design."
       ],
       galleries: [
@@ -108,33 +109,39 @@ const PORTFOLIO = {
         { src: "images_optimized/LRE_Showcase_1080p.mp4", poster: "images_optimized/LRE_Showcase_poster.jpg", caption: "CAD showcase of the Ghost redesign: spin, exploded view, and section cutaway. Rendered from the Nov 26, 2026 assembly, not test footage." },
         { src: "images/ghost_hotfire.mp4", poster: "images_optimized/ghost_hotfire_poster.jpg", caption: "Ghost hot fire, April 24, 2026. Logged chamber pressure peaked at 33 psi against a 300 psig design, and ignition did not hold in the chamber. The flame goes out about 4 s in while propellant keeps leaving the nozzle for another 6 s." },
         { src: "images/ghost_regen_flow_test.mp4", narrow: true, poster: "images_optimized/ghost_regen_flow_test_poster.jpg", caption: "Water flow test through Ghost's regenerative cooling channels" },
+        { src: "images/rrpl_cold_flow.mp4", poster: "images_optimized/rrpl_cold_flow_poster.jpg", caption: "Cold flow test of Ghost on the RRPL test stand" },
         { src: "images_optimized/Pintle_LRE_Slide_1080p.mp4", poster: "images_optimized/Pintle_LRE_Slide_poster.jpg", caption: "Design sheet animation of the Ghost redesign, CAD as of Nov 26, 2026: section cut, exploded view, propellant paths, and the ignition sequence. The combustion shown is illustrative, not test data." }
       ]
     },
 
     {
-      id: "regen",
-      tileTitle: "Regenerative cooling, lab engine",
-      tileLine: "Predicted chamber wall temperature 3% lower; hot fire April 24, 2026",
-      cover: "images_optimized/covers/regen.jpg",
-      title: "Regenerative Cooling, 750 lbf Lab Engine",
+      id: "solid-motors",
+      tileTitle: "Solid rocket motors",
+      tileLine: "Two graphite nozzles fired for propellant characterization; 75 mm and 98 mm motors",
+      cover: "images_optimized/covers/solid-motors.jpg",
+      title: "Solid Rocket Motors",
       org: "Rutgers Rocket Propulsion Lab",
-      role: "Design & Aerodynamics",
+      role: "Propulsion & Quality Engineer",
       dates: "Mar 2025 – Present",
       group: "Propulsion & Fluid Systems",
-      tools: ["ANSYS Fluent", "SolidWorks", "MATLAB"],
+      tools: ["SolidWorks", "openMotor", "OpenRocket", "Python"],
       specs: [
-        { k: "Engine",   v: "750 lbf, pressure-fed N2O/IPA" },
-        { k: "Result",   v: "3% reduction in predicted chamber wall temperature (thermal simulation)" },
-        { k: "Milestone", v: "Hot fire, April 24, 2026" }
+        { k: "Motor sizes",  v: "75 mm and 98 mm" },
+        { k: "Nozzles",      v: "2 graphite designs, fired" },
+        { k: "Test data",    v: "Pressure transducers, load cells, custom PCB DAQs" },
+        { k: "98 mm motors (simulated)", v: "M1959: 7,287 N·s over 3.7 s. M2069: 9,064 N·s over 4.3 s" },
+        { k: "Factor of safety", v: "Above 2.0" }
       ],
-      summary: "The lab's engine program, separate from Ghost, the senior design engine; both are 750 lbf class. I work on the regenerative cooling design.",
+      summary: "Solid rocket motor development at the Rutgers Rocket Propulsion Lab. I am a contributing member of the team and help with nozzle design, propellant characterization firings, motor analysis, and design for manufacturing.",
       bullets: [
-        "Coolant channel sizing and flow analysis. Design changes I contributed to reduced predicted chamber wall temperature by 3% in thermal simulation.",
-        "The engine was hot fired on April 24, 2026."
+        "Helped design and test fire two graphite nozzles to characterize the lab's custom propellant. Pressure transducers and load cells recorded each firing through custom PCB data acquisition boards.",
+        "Supported motor analysis: burn rates and thrust curves simulated in openMotor, and structural and thermal analysis in Python scripts. The analysis covered failure modes and kept factors of safety above 2.0.",
+        "Contributed to the development of 75 mm and 98 mm motors in SolidWorks, designed for manufacturing and toleranced to ASME Y14.5-2018.",
+        "Helped with thermal, structural and design work on the bulkheads and nozzle for the team's two-stage rocket, which placed 2nd in the 45K multi-stage category at the International Rocket Engineering Competition (IREC) in June 2025."
       ],
       media: [
-        { src: "images/rrpl_cold_flow.mp4", poster: "images_optimized/rrpl_cold_flow_poster.jpg", caption: "Cold flow test of the lab engine on the RRPL test stand" }
+        { src: "images_optimized/rocket2.png", caption: "Team OpenRocket model of Jersey Devil, the rocket the 98 mm motors were simulated in" },
+        { src: "images_optimized/rocket1.png", caption: "Side view of the team's Jersey Devil OpenRocket model, with center of gravity (blue) and center of pressure (red)" }
       ]
     },
 
