@@ -134,10 +134,11 @@ const PORTFOLIO = {
       ],
       summary: "Solid rocket motor development at the Rutgers Rocket Propulsion Lab. I am a contributing member of the team and help with nozzle design, propellant characterization firings, motor analysis, and design for manufacturing.",
       bullets: [
-        "Helped design and test fire two graphite nozzles to characterize the lab's custom propellant. Pressure transducers and load cells recorded each firing through custom PCB data acquisition boards.",
+        "Helped refine and test fire two of the team's graphite nozzle designs for custom propellant characterization, using thermal simulation to inform design choices and logging data on custom PCB DAQs.",
         "Supported motor analysis: burn rates and thrust curves simulated in openMotor, and structural and thermal analysis in Python scripts. The analysis covered failure modes and kept factors of safety above 2.0.",
         "Contributed to the development of 75 mm and 98 mm motors in SolidWorks, designed for manufacturing and toleranced to ASME Y14.5-2018.",
-        "Helped with thermal, structural and design work on the bulkheads and nozzle for the team's two-stage rocket, which placed 2nd in the 45K multi-stage category at the International Rocket Engineering Competition (IREC) in June 2025."
+        "Helped with thermal, structural and design work on the bulkheads for the team's two-stage rocket, which placed 2nd in the 45K multi-stage category at the International Rocket Engineering Competition (IREC) in June 2025.",
+        "Helped with propulsion and structural design on the team's 2025-26 two-stage rocket, designed for 100,000 ft."
       ],
       media: [
         { src: "images_optimized/rocket2.png", caption: "Team OpenRocket model of Jersey Devil, the rocket the 98 mm motors were simulated in" },
