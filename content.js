@@ -119,16 +119,16 @@ const PORTFOLIO = {
     {
       id: "solid-motors",
       tileTitle: "Solid rocket motors",
-      tileLine: "Two graphite nozzles fired for propellant characterization; 75 mm and 98 mm motors",
+      tileLine: "Two graphite nozzles fired for propellant characterization; a 98 mm motor and a 75 mm motor in development",
       cover: "images_optimized/covers/solid-motors.jpg",
       title: "Solid Rocket Motors",
       org: "Rutgers Rocket Propulsion Lab",
-      role: "Propulsion & Quality Engineer",
+      role: "Propulsion Engineer",
       dates: "Mar 2025 – Present",
       group: "Propulsion & Fluid Systems",
       tools: ["SolidWorks", "openMotor", "OpenRocket", "Python"],
       specs: [
-        { k: "Motor sizes",  v: "75 mm and 98 mm" },
+        { k: "Motor sizes",  v: "98 mm; 75 mm in development" },
         { k: "Nozzles",      v: "2 graphite designs, fired" },
         { k: "Test data",    v: "Pressure transducers, load cells, custom PCB DAQs" },
         { k: "98 mm motors (simulated)", v: "M1959: 7,287 N·s over 3.7 s. M2069: 9,064 N·s over 4.3 s" },
@@ -138,7 +138,7 @@ const PORTFOLIO = {
       bullets: [
         "Refined and test fired two of the team's graphite nozzle designs for custom propellant characterization, using thermal simulation to inform design choices and logging data on custom PCB DAQs.",
         "Supported motor analysis: burn rates and thrust curves simulated in openMotor, and structural and thermal analysis in Python scripts. The analysis covered failure modes and kept factors of safety above 2.0.",
-        "Contributed to the development of 75 mm and 98 mm motors in SolidWorks, designed for manufacturing and toleranced to ASME Y14.5-2018.",
+        "Contribute in SolidWorks to the team's 98 mm motor and to a 75 mm motor still in development, with design for manufacturing and GD&T to ASME Y14.5-2018.",
         "Helped with thermal, structural and design work on the bulkheads for the team's two-stage rocket, which placed 2nd in the 45K multi-stage category at the International Rocket Engineering Competition (IREC) in June 2025.",
         "Helped with propulsion and structural design on the team's 2025-26 two-stage rocket, designed for 100,000 ft."
       ],
