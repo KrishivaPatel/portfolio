@@ -148,49 +148,54 @@ const PORTFOLIO = {
 
     {
       id: "turbofan",
-      tileLine: "In progress: about 29 kN dry and 43 kN with the afterburner",
+      tileLine: "In progress: moving nozzle and vane linkage in SolidWorks",
       cover: "images_optimized/covers/turbofan.jpg",
       title: "Two-Spool Afterburning Turbofan Engine",
       org: "CAD, in progress",
       role: "",
       dates: "Dec 2026 – Present",
       group: "Propulsion & Fluid Systems",
-      tools: ["SolidWorks (Certified SolidWorks Professional, CSWP)"],
-      summary: "The engine is sized for about 29 kN (6,600 lbf) of static thrust dry and 43 kN (9,800 lbf) with the afterburner. It is a design study: the model is not finished, no hardware exists and nothing has been physically tested.",
+      tools: ["SolidWorks (Certified SolidWorks Professional, CSWP)", "ROSS (rotor dynamics)"],
+      specs: [
+        { k: "Status",    v: "In progress, as of December 29, 2026" },
+        { k: "Layout",    v: "Two spools, three-stage fan, afterburner, variable-area nozzle" },
+        { k: "Modeled",   v: "Fan, core, combustor, mixer and afterburner, bypass duct, gearbox, nozzle" },
+        { k: "Assembly",  v: "Rebuilds in SolidWorks with 0 errors" },
+        { k: "Hardware",  v: "None built or tested" }
+      ],
+      summary: "A design study of a complete turbofan in SolidWorks, from the fan to the nozzle. The model is not finished, parts are still changing, no hardware exists and nothing has been physically tested.",
       bullets: [
-        "System architecture: Selected a turbofan over a turbojet to balance thrust-to-weight performance and fuel efficiency, incorporating a thrust-vectoring exhaust nozzle with fine external paneling.",
-        "Functional mechanisms: Working mechanical assemblies across both rotating spools, 60 variable stator vanes and an 18-flap-pair variable-area nozzle throat, with vectoring kinematics checked on a two-flap test model.",
-        "Parametric design intent: Set the design goal, following CSWP-standard modeling and mating practices, of letting component dimensions change without breaking mate references."
+        "Nozzle: 18 flap sets open and close together, and the full ring reaches both end stops when moved in SolidWorks.",
+        "Variable vanes: one actuator moves two rows of compressor vanes through a crank shaft, rings and small levers. The linkage was checked in a separate test assembly.",
+        "Tilting nozzle ring: in work on a trial copy of the nozzle, with the outer flaps on ball joints. It is not in the main model yet.",
+        "Shaft vibration: in a ROSS rotor dynamics simulation, the nearest critical speeds are 27% below and 43% above full speed. The goal is at least 20% on each side.",
+        "Calculated only so far: bearing supports and dampers, engine mounts, the engine cycle, cooling, and the oil and fuel systems."
       ],
       galleries: [
         {
-          title: "What it is",
-          intro: "Air passes a three-stage fan and splits. Two thirds goes through the core: two axial compressor stages, a centrifugal impeller, an annular combustor, a single-stage high-pressure turbine and a two-stage low-pressure turbine. The rest goes around it. The streams meet in a 12-lobe mixer, pass the afterburner and leave through a convergent-divergent nozzle. At sea level static the engine takes in 44.2 kg/s at a bypass ratio of 0.5, a pressure ratio of 14.9 and a turbine inlet temperature of 1,549 K. It is about 3.5 m long, with an estimated weight of 788 kg.",
+          title: "Inside the engine",
+          intro: "Air passes the fan and splits. Part goes through the core: two axial compressor stages, a centrifugal impeller, an annular combustor and the turbines. The rest goes around it. The streams meet in a 12-lobe mixer, pass the afterburner and leave through the nozzle. Pictures are from the December 25 display assembly, where parts are placed by position and overlaps were not checked.",
           items: [
-            { src: "images_optimized/turbofan/section-lengthwise.jpg", title: "Section through the engine", caption: "Fan on the left, nozzle on the right." }
+            { src: "images_optimized/turbofan/section-lengthwise.jpg", title: "Section through the engine", caption: "Fan on the left, nozzle on the right." },
+            { src: "images_optimized/turbofan/gearbox.jpg", title: "Accessory gearbox", caption: "A tower shaft takes power from the high-pressure rotor. A bevel pair and spur gears pass it to the pumps and the starter generator. One case half is removed." },
+            { src: "images_optimized/turbofan/combustor.jpg", title: "Annular combustor", caption: "Outer case hidden. The fuel manifold and its 15 injectors are red." },
+            { src: "images_optimized/turbofan/mixer.jpg", title: "Lobed mixer", caption: "Three actuators slide a sleeve that changes how much bypass air enters." }
           ]
         },
         {
           title: "How the mechanisms work",
           items: [
-            { src: "images_optimized/turbofan/variable-vanes.jpg", title: "Variable vanes", caption: "One actuator turns a shaft that drives two rings, and the rings swing 60 vanes through small levers." },
-            { src: "images_optimized/turbofan/rear-three-quarter.jpg", title: "Nozzle throat", caption: "Six actuators slide a ring 29 mm. Its links swing 18 pairs of flaps together, so the throat opens when the afterburner needs more area." },
-            { src: "images_optimized/turbofan/rear-into-nozzle.jpg", title: "Thrust vectoring", caption: "Three actuators tilt a second ring to point the outer flaps, by 7° with the throat closed and 12° with it open." }
+            { src: "images_optimized/turbofan/variable-vanes-wide.jpg", title: "Variable vanes", caption: "One actuator turns a shaft that drives two rings, and the rings swing the vanes through small levers." },
+            { src: "images_optimized/turbofan/rear-three-quarter.jpg", title: "Variable nozzle", caption: "Six actuators slide a ring. Its links swing the 18 flap sets together, so the throat opens when the afterburner needs more area." },
+            { src: "images_optimized/turbofan/rear-into-nozzle.jpg", title: "View into the nozzle", caption: "The 18 flap sets seen from behind." },
+            { src: "images_optimized/turbofan/fan.jpg", title: "Three-stage fan", caption: "Three rotors with 18, 28 and 34 blades turn together inside one case." }
           ]
-        },
-        {
-          title: "How it was checked",
-          intro: "Motion: the fan and both spools turned in motion studies with no overlaps at the positions checked. The 60 vanes were dragged through their full range. The nozzle throat was stepped through 17 positions with no errors. Strength and heat: mostly hand calculations, with some small finite element models. There is no CFD and no whole-engine analysis. Real engines: the estimated weight is 28 % above the Honeywell F125. The checks changed the design. The first low-pressure shaft had a bending resonance within 4 % of running speed, so it became wider and thinner. A fit check found 84 screws that could never have been pushed in during assembly.",
-          items: []
-        },
-        {
-          title: "Limits",
-          intro: "On December 25, 668 of 1,004 custom parts existed. Most pipes, brackets and wiring are open. Vectoring has been checked on a two-flap test model only, not in the full ring. The spool motion studies were not repeated after later core changes. Calculated stress in a small zone of the impeller is above yield (640 against 610 MPa). The nozzle seals would overheat in full afterburning, so its temperature is limited, at a cost of about 2 % of static thrust. Performance comes from one design point with assumed component efficiencies.",
-          items: []
         }
       ],
       media: [
-        { src: "images_optimized/turbofan/front-three-quarter.jpg", caption: "The lower half of the bypass duct is left off and some pipes have no brackets yet." }
+        { src: "images_optimized/turbofan/front-three-quarter.jpg", caption: "Display assembly, December 25, 2026. The lower half of the bypass duct is left off and some pipes have no brackets yet." },
+        { src: "images_optimized/turbofan/vane-linkage.mp4", poster: "images_optimized/turbofan/vane-linkage_poster.jpg", caption: "The vane linkage moving in SolidWorks, on a test assembly with a few vanes per row." },
+        { src: "images_optimized/turbofan/fan-turning.mp4", poster: "images_optimized/turbofan/fan-turning_poster.jpg", caption: "The three fan rotors turning in SolidWorks, with the case shown transparent." }
       ]
     },
 
