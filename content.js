@@ -106,8 +106,8 @@ const PORTFOLIO = {
         }
       ],
       media: [
-        { src: "images_optimized/LRE_Showcase_1080p.mp4", poster: "images_optimized/LRE_Showcase_poster.jpg", caption: "CAD showcase of the Ghost redesign: spin, exploded view, and section cutaway. Rendered from the Nov 26, 2026 assembly, not test footage." },
         { src: "images/ghost_hotfire.mp4", poster: "images_optimized/ghost_hotfire_poster.jpg", caption: "Ghost hot fire, April 24, 2026. Logged chamber pressure peaked at 33 psi against a 300 psig design, and ignition did not hold in the chamber. The flame goes out about 4 s in while propellant keeps leaving the nozzle for another 6 s." },
+        { src: "images_optimized/LRE_Showcase_1080p.mp4", poster: "images_optimized/LRE_Showcase_poster.jpg", caption: "CAD showcase of the Ghost redesign: spin, exploded view, and section cutaway. Rendered from the Nov 26, 2026 assembly, not test footage." },
         { src: "images/ghost_regen_flow_test.mp4", narrow: true, poster: "images_optimized/ghost_regen_flow_test_poster.jpg", caption: "Water flow test through Ghost's regenerative cooling channels" },
         { src: "images/rrpl_cold_flow.mp4", poster: "images_optimized/rrpl_cold_flow_poster.jpg", caption: "Cold flow test of Ghost on the RRPL test stand" },
         { src: "images_optimized/Pintle_LRE_Slide_1080p.mp4", poster: "images_optimized/Pintle_LRE_Slide_poster.jpg", caption: "Design sheet animation of the Ghost redesign, CAD as of Nov 26, 2026: section cut, exploded view, propellant paths, and the ignition sequence. The combustion shown is illustrative, not test data." }
